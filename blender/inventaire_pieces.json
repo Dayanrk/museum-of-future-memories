@@ -1,0 +1,1666 @@
+[
+ {
+  "id": "EXP_N0_SO_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "SO",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -29.0,
+   -29.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_SO_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "SO",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -33.0,
+   -33.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_S_O_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -17.0,
+   -33.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_S_O_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -19.5,
+   -24.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_S_O_3",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 3,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -14.5,
+   -24.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_S_E_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   17.0,
+   -33.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_S_E_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   14.5,
+   -24.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_S_E_3",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 3,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   19.5,
+   -24.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_SE_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "SE",
+  "theme": "Santé",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   29.0,
+   -29.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_SE_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "SE",
+  "theme": "Santé",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   33.0,
+   -33.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_E_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   32.5,
+   -17.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_E_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   25.5,
+   -10.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_E_3",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   32.5,
+   -3.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_E_4",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   25.5,
+   3.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_E_5",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   32.5,
+   10.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_E_6",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   25.5,
+   17.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_NE_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "NE",
+  "theme": "Sciences",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   29.0,
+   29.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_NE_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "NE",
+  "theme": "Sciences",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   33.0,
+   33.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_N_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -17.5,
+   32.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_N_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -10.5,
+   25.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_N_3",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -3.5,
+   32.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_N_4",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   3.5,
+   25.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_N_5",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   10.5,
+   32.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_N_6",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   17.5,
+   25.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_NO_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "NO",
+  "theme": "Technologies & IA",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -29.0,
+   29.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_NO_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "NO",
+  "theme": "Technologies & IA",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -33.0,
+   33.0,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_O_1",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -32.5,
+   -17.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_O_2",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -25.5,
+   -10.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_O_3",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -32.5,
+   -3.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_O_4",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -25.5,
+   3.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_O_5",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -32.5,
+   10.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N0_O_6",
+  "niveau": "N0",
+  "periode": "2006–2016",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -25.5,
+   17.5,
+   0.0
+  ]
+ },
+ {
+  "id": "EXP_N1_SO_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "SO",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -29.0,
+   -29.0,
+   6.0
+  ],
+  "annee": "2022",
+  "titre": "Éolienne en mer de 15 MW"
+ },
+ {
+  "id": "EXP_N1_SO_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "SO",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -33.0,
+   -33.0,
+   6.0
+  ],
+  "annee": "2016",
+  "titre": "Accord de Paris sur le climat"
+ },
+ {
+  "id": "EXP_N1_S_O_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -17.0,
+   -33.5,
+   6.0
+  ],
+  "annee": "2021",
+  "titre": "Captage direct du CO2 (Orca)"
+ },
+ {
+  "id": "EXP_N1_S_O_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -19.5,
+   -24.5,
+   6.0
+  ],
+  "annee": "2023",
+  "titre": "Cellule solaire record (pérovskite)"
+ },
+ {
+  "id": "EXP_N1_S_O_3",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 3,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -14.5,
+   -24.5,
+   6.0
+  ],
+  "annee": "2023",
+  "titre": "La couche d'ozone se répare"
+ },
+ {
+  "id": "EXP_N1_S_E_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   17.0,
+   -33.5,
+   6.0
+  ],
+  "annee": "2022",
+  "titre": "Première ignition de fusion (NIF)"
+ },
+ {
+  "id": "EXP_N1_S_E_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   14.5,
+   -24.5,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "Batteries LFP pour tous"
+ },
+ {
+  "id": "EXP_N1_S_E_3",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 3,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   19.5,
+   -24.5,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "Sentinel-6 mesure les océans"
+ },
+ {
+  "id": "EXP_N1_SE_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "SE",
+  "theme": "Santé",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   29.0,
+   -29.0,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "Vaccins à ARN messager"
+ },
+ {
+  "id": "EXP_N1_SE_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "SE",
+  "theme": "Santé",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   33.0,
+   -33.0,
+   6.0
+  ],
+  "annee": "2023",
+  "titre": "CRISPR soigne la drépanocytose"
+ },
+ {
+  "id": "EXP_N1_E_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   32.5,
+   -17.5,
+   6.0
+  ],
+  "annee": "2017",
+  "titre": "Thérapies CAR-T contre la leucémie"
+ },
+ {
+  "id": "EXP_N1_E_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   25.5,
+   -10.5,
+   6.0
+  ],
+  "annee": "2021",
+  "titre": "Premier vaccin contre le paludisme"
+ },
+ {
+  "id": "EXP_N1_E_3",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   32.5,
+   -3.5,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "Afrique libérée de la polio sauvage"
+ },
+ {
+  "id": "EXP_N1_E_4",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   25.5,
+   3.5,
+   6.0
+  ],
+  "annee": "2022",
+  "titre": "Greffe d'un cœur de porc"
+ },
+ {
+  "id": "EXP_N1_E_5",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   32.5,
+   10.5,
+   6.0
+  ],
+  "annee": "2023",
+  "titre": "Remarcher grâce à un implant"
+ },
+ {
+  "id": "EXP_N1_E_6",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   25.5,
+   17.5,
+   6.0
+  ],
+  "annee": "2024",
+  "titre": "Lénacapavir contre le VIH"
+ },
+ {
+  "id": "EXP_N1_NE_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "NE",
+  "theme": "Sciences",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   29.0,
+   29.0,
+   6.0
+  ],
+  "annee": "2021",
+  "titre": "Télescope spatial James Webb"
+ },
+ {
+  "id": "EXP_N1_NE_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "NE",
+  "theme": "Sciences",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   33.0,
+   33.0,
+   6.0
+  ],
+  "annee": "2016",
+  "titre": "Ondes gravitationnelles détectées"
+ },
+ {
+  "id": "EXP_N1_N_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -17.5,
+   32.5,
+   6.0
+  ],
+  "annee": "2019",
+  "titre": "Première image d'un trou noir"
+ },
+ {
+  "id": "EXP_N1_N_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -10.5,
+   25.5,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "Échantillons de l'astéroïde Ryugu"
+ },
+ {
+  "id": "EXP_N1_N_3",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -3.5,
+   32.5,
+   6.0
+  ],
+  "annee": "2021",
+  "titre": "Ingenuity vole sur Mars"
+ },
+ {
+  "id": "EXP_N1_N_4",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   3.5,
+   25.5,
+   6.0
+  ],
+  "annee": "2022",
+  "titre": "DART dévie un astéroïde"
+ },
+ {
+  "id": "EXP_N1_N_5",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   10.5,
+   32.5,
+   6.0
+  ],
+  "annee": "2022",
+  "titre": "Génome humain enfin complet"
+ },
+ {
+  "id": "EXP_N1_N_6",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   17.5,
+   25.5,
+   6.0
+  ],
+  "annee": "2019",
+  "titre": "Avantage quantique"
+ },
+ {
+  "id": "EXP_N1_NO_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "NO",
+  "theme": "Technologies & IA",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -29.0,
+   29.0,
+   6.0
+  ],
+  "annee": "2017",
+  "titre": "Fusée réutilisable"
+ },
+ {
+  "id": "EXP_N1_NO_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "NO",
+  "theme": "Technologies & IA",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -33.0,
+   33.0,
+   6.0
+  ],
+  "annee": "2016",
+  "titre": "AlphaGo bat le champion de go"
+ },
+ {
+  "id": "EXP_N1_O_1",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -32.5,
+   -17.5,
+   6.0
+  ],
+  "annee": "2017",
+  "titre": "Les Transformers, moteur des IA"
+ },
+ {
+  "id": "EXP_N1_O_2",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -25.5,
+   -10.5,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "AlphaFold prédit les protéines"
+ },
+ {
+  "id": "EXP_N1_O_3",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -32.5,
+   -3.5,
+   6.0
+  ],
+  "annee": "2022",
+  "titre": "IA conversationnelles"
+ },
+ {
+  "id": "EXP_N1_O_4",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -25.5,
+   3.5,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "Puces gravées en 5 nm"
+ },
+ {
+  "id": "EXP_N1_O_5",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -32.5,
+   10.5,
+   6.0
+  ],
+  "annee": "2019",
+  "titre": "Internet par satellites"
+ },
+ {
+  "id": "EXP_N1_O_6",
+  "niveau": "N1",
+  "periode": "2016–2026",
+  "ere": "archive",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "objet + hologramme explicatif",
+  "position": [
+   -25.5,
+   17.5,
+   6.0
+  ],
+  "annee": "2020",
+  "titre": "Taxis sans conducteur"
+ },
+ {
+  "id": "EXP_N2_SO_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "SO",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "hologramme seul",
+  "position": [
+   -29.0,
+   -29.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_SO_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "SO",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -33.0,
+   -33.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_SO_3",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "SO",
+  "theme": "Planète",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -33.0,
+   -25.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_S_O_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -17.0,
+   -33.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_S_O_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   -19.5,
+   -24.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_S_O_3",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "S_O",
+  "theme": "Planète",
+  "emplacement": 3,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   -14.5,
+   -24.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_S_E_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   17.0,
+   -33.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_S_E_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   14.5,
+   -24.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_S_E_3",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "S_E",
+  "theme": "Planète",
+  "emplacement": 3,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   19.5,
+   -24.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_SE_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "SE",
+  "theme": "Santé",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "hologramme seul",
+  "position": [
+   29.0,
+   -29.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_SE_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "SE",
+  "theme": "Santé",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   33.0,
+   -33.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_E_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   32.5,
+   -18.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_E_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   25.5,
+   -12.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_E_3",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   32.5,
+   -6.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_E_4",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   25.5,
+   0.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_E_5",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   32.5,
+   6.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_E_6",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   25.5,
+   12.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_E_7",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "E",
+  "theme": "Santé",
+  "emplacement": 7,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   32.5,
+   18.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_NE_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "NE",
+  "theme": "Sciences",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "hologramme seul",
+  "position": [
+   29.0,
+   29.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_NE_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "NE",
+  "theme": "Sciences",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   33.0,
+   33.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_N_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -18.0,
+   32.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_N_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   -12.0,
+   25.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_N_3",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -6.0,
+   32.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_N_4",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   0.0,
+   25.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_N_5",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   6.0,
+   32.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_N_6",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   12.0,
+   25.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_N_7",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "N",
+  "theme": "Sciences",
+  "emplacement": 7,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   18.0,
+   32.5,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_NO_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "NO",
+  "theme": "Technologies & IA",
+  "emplacement": 1,
+  "taille": "phare",
+  "presentation": "hologramme seul",
+  "position": [
+   -29.0,
+   29.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_NO_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "NO",
+  "theme": "Technologies & IA",
+  "emplacement": 2,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -33.0,
+   33.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_O_1",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 1,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -32.5,
+   -18.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_O_2",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 2,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   -25.5,
+   -12.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_O_3",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 3,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -32.5,
+   -6.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_O_4",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 4,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   -25.5,
+   0.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_O_5",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 5,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -32.5,
+   6.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_O_6",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 6,
+  "taille": "petite",
+  "presentation": "hologramme seul",
+  "position": [
+   -25.5,
+   12.0,
+   12.0
+  ]
+ },
+ {
+  "id": "EXP_N2_O_7",
+  "niveau": "N2",
+  "periode": "2026–2046",
+  "ere": "souvenir",
+  "salle": "O",
+  "theme": "Technologies & IA",
+  "emplacement": 7,
+  "taille": "moyenne",
+  "presentation": "hologramme seul",
+  "position": [
+   -32.5,
+   18.0,
+   12.0
+  ]
+ }
+]

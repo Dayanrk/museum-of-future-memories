@@ -1,0 +1,182 @@
+/* Page d'accueil immersive : le musée au crépuscule en plein écran, seulement le titre en haut
+   (bande fine façon grille éditoriale, sans fond de bannière), et la porte du musée qui propose la visite. */
+
+:root {
+  --nuit: #0b0f1a;
+  --blanc: #ffffff;
+  --ligne: rgba(255, 255, 255, .24);
+  --ligne-forte: rgba(255, 255, 255, .45);
+  --texte-doux: rgba(255, 255, 255, .8);
+  --erreur: #ffb4a8;
+  --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  overflow: hidden;
+  background: var(--nuit);
+  color: var(--blanc);
+  font: 400 1rem/1.5 var(--police);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p, figure { margin: 0; }
+a { color: inherit; }
+img { display: block; }
+:focus-visible { outline: 2px solid var(--blanc); outline-offset: 4px; border-radius: 4px; }
+.evitement {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: .7rem 1.1rem; border-radius: 8px;
+  background: var(--blanc); color: var(--nuit); text-decoration: none; font-weight: 500;
+}
+.evitement:focus { top: 1rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* l'image, plein écran (même cadrage qu'avant). La « scène » reproduit object-fit: cover à la main
+   (16:9, centrée en largeur, calée à 62 % en hauteur) pour que la porte reste sous son bouton. */
+.facade { position: fixed; inset: 0; overflow: hidden; container-type: size; --py: .62; }
+.scene {
+  position: absolute;
+  width: max(100cqw, 100cqh * 16 / 9);
+  height: max(100cqw * 9 / 16, 100cqh);
+  left: calc((100cqw - max(100cqw, 100cqh * 16 / 9)) * .5);
+  top: calc((100cqh - max(100cqw * 9 / 16, 100cqh)) * var(--py));
+}
+.scene picture, .scene img { display: block; width: 100%; height: 100%; }
+
+/* voile très léger en haut, seulement pour que le titre reste lisible */
+.facade::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 8, 16, .55) 0%, rgba(5, 8, 16, .22) 55%, rgba(5, 8, 16, 0) 100%);
+}
+
+/* le titre en haut : trois cases séparées par des lignes fines */
+.haut {
+  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--ligne);
+}
+.haut > * {
+  display: flex; align-items: center; min-height: 68px; padding: 0 clamp(1.25rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem); font-weight: 400; letter-spacing: .02em; line-height: 1.2;
+  text-transform: uppercase; text-shadow: 0 1px 10px rgba(0, 0, 0, .45);
+}
+.haut > * + * { border-left: 1px solid var(--ligne); }
+.haut .droite { justify-content: flex-end; }
+.haut a { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; text-decoration: none; }
+.haut a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.haut svg { width: 18px; height: 18px; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .45)); }
+
+/* ---------- la porte du musée ---------- */
+/* zone cliquable posée exactement sur l'arche de la porte (mesurée sur l'image 2560 × 1440) */
+.porte {
+  position: absolute; left: 47.4%; top: 70.3%; width: 5.2%; height: 8.2%;
+  border-radius: 50% 50% 3px 3px / 55% 55% 3px 3px;
+  color: var(--blanc); text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+/* halo doux autour de l'arche : il « respire » pour montrer qu'on peut entrer */
+.porte::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  /* liseré blanc + fin trait sombre autour (lisible sur la pierre claire) + lueur dorée */
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .95), 0 0 0 4px rgba(11, 15, 26, .35), 0 0 28px 8px rgba(255, 205, 130, .65);
+  animation: halo 2.8s ease-in-out infinite;
+  transition: box-shadow .2s ease-out;
+}
+@keyframes halo {
+  0%, 100% { opacity: .5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.porte:hover::before, .porte:focus-visible::before {
+  animation: none; opacity: 1;
+  box-shadow: 0 0 0 2.5px var(--blanc), 0 0 0 5px rgba(11, 15, 26, .45), 0 0 36px 12px rgba(255, 205, 130, .8);
+}
+.porte:focus-visible { outline: none; }
+/* l'étiquette sous les marches */
+.porte-texte {
+  position: absolute; left: 50%; top: 161%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1.15rem;
+  white-space: nowrap; font-size: clamp(.8rem, .95vw, .95rem); font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(11, 15, 26, .55); border: 1px solid var(--ligne-forte);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
+  transition: background-color .2s ease-out, border-color .2s ease-out;
+}
+.porte-texte svg { width: 16px; height: 16px; transition: transform .2s ease-out; }
+.porte:hover .porte-texte, .porte:focus-visible .porte-texte { background: rgba(11, 15, 26, .78); border-color: var(--blanc); }
+.porte:hover .porte-texte svg { transform: translateX(3px); }
+.porte:focus-visible .porte-texte { outline: 2px solid var(--blanc); outline-offset: 3px; }
+.porte:active .porte-texte { transform: translateX(-50%) scale(.97); }
+
+/* ---------- la fenêtre « créer un compte » ---------- */
+.entree {
+  width: min(92vw, 460px); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; margin: auto;
+  border: 1px solid var(--ligne); background: rgba(11, 15, 26, .86); color: var(--blanc);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+}
+.entree::backdrop { background: rgba(5, 8, 16, .5); }
+.entree[open] { animation: apparition .22s ease-out; }
+.entree[open]::backdrop { animation: fondu .22s ease-out; }
+@keyframes apparition { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes fondu { from { opacity: 0; } }
+
+.panneau { position: relative; padding: 2.1rem 2rem 2rem; }
+.fermer {
+  position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--texte-doux); cursor: pointer;
+  transition: color .2s ease-out;
+}
+.fermer:hover { color: var(--blanc); }
+.fermer svg { width: 20px; height: 20px; }
+
+.etape > * + * { margin-top: .85rem; }
+.surtitre { font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--texte-doux); }
+.entree h2 { margin-top: .5rem; padding-right: 2rem; font-size: 1.6rem; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+.etape p:not(.surtitre):not(.erreur) { color: var(--texte-doux); line-height: 1.55; }
+.etape strong { color: var(--blanc); font-weight: 500; word-break: break-all; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.btn {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: 0 1.25rem; border: 1px solid; border-radius: 0;
+  font: 500 .88rem/1 var(--police); letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out, transform .1s ease-out;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn:active { transform: scale(.98); }
+.btn-plein { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
+.btn-plein:hover { background: rgba(255, 255, 255, .86); }
+.btn-ligne { background: transparent; border-color: var(--ligne-forte); color: var(--blanc); }
+.btn-ligne:hover { border-color: var(--blanc); background: rgba(255, 255, 255, .06); }
+
+.formulaire { margin-top: 1.4rem; }
+.formulaire label { display: block; margin-bottom: .45rem; font-size: .9rem; font-weight: 500; }
+.formulaire input {
+  display: block; width: 100%; min-height: 48px; padding: 0 .95rem;
+  border: 1px solid rgba(255, 255, 255, .32); border-radius: 0; background: rgba(255, 255, 255, .06);
+  color: var(--blanc); font: 400 1rem/1.2 var(--police);
+  transition: border-color .2s ease-out, background-color .2s ease-out;
+}
+.formulaire input:hover { border-color: var(--ligne-forte); }
+.formulaire input:focus { border-color: var(--blanc); background: rgba(255, 255, 255, .09); }
+.formulaire input:focus-visible { outline-offset: 2px; border-radius: 0; }
+.formulaire input[aria-invalid="true"] { border-color: var(--erreur); }
+.erreur { min-height: 1.3em; margin-top: .45rem; color: var(--erreur); font-size: .875rem; }
+.erreur:empty { min-height: 0; margin-top: 0; }
+
+@media (max-width: 700px) {
+  .haut { grid-template-columns: 1fr auto; }
+  .haut .centre { display: none; }
+  .haut > * { min-height: 60px; padding: 0 1rem; font-size: .8rem; letter-spacing: .01em; }
+  .facade { --py: .58; }
+  .porte-texte { font-size: .8rem; }
+  .panneau { padding: 1.9rem 1.4rem 1.5rem; }
+  .entree h2 { font-size: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porte::before { animation: none; opacity: 1; }
+  .entree[open], .entree[open]::backdrop { animation: none; }
+  .porte-texte svg, .btn { transition: none; }
+}

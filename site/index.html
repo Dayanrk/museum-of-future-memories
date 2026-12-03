@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musée des Souvenirs du Futur — 2006–2046</title>
+  <meta name="description" content="Un musée numérique gratuit : quarante ans de réussites humaines, de 2006 à 2046, dans un palais à la française.">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="assets/facade-1920.webp" imagesrcset="assets/facade-1280.webp 1280w, assets/facade-1920.webp 1920w, assets/facade-2560.webp 2560w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
+  <link rel="stylesheet" href="accueil.css">
+  <script src="accueil.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-croix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+  </svg>
+
+  <a class="evitement" href="visite.html">Entrer dans le musée</a>
+
+  <header class="haut">
+    <h1>Musée des Souvenirs du Futur</h1>
+    <span class="centre" aria-hidden="true"></span>
+    <p class="droite"><a href="visite.html" data-ouvrir-visite aria-haspopup="dialog">Entrée libre
+      <svg aria-hidden="true"><use href="#i-fleche"/></svg></a></p>
+  </header>
+
+  <main class="facade">
+    <!-- la « scène » a exactement la taille de l'image affichée : la porte reste sous le bouton quel que soit l'écran -->
+    <div class="scene">
+      <picture>
+        <source type="image/webp" srcset="assets/facade-1280.webp 1280w, assets/facade-1920.webp 1920w, assets/facade-2560.webp 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
+        <img src="assets/facade-1920.jpg" srcset="assets/facade-1280.jpg 1280w, assets/facade-1920.jpg 1920w, assets/facade-2560.jpg 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh"
+             width="2560" height="1440" fetchpriority="high" alt="">
+      </picture>
+
+      <!-- la porte du musée : un clic propose la visite (sans JavaScript, le lien mène directement à la visite) -->
+      <a class="porte" href="visite.html" data-ouvrir-visite aria-haspopup="dialog">
+        <span class="porte-texte">Visiter le musée <svg aria-hidden="true"><use href="#i-fleche"/></svg></span>
+      </a>
+    </div>
+    <p class="sr-only">Le musée vu de face, un peu en hauteur, au crépuscule : un palais classique à la française en pierre claire, avec un dôme et une horloge au-dessus de l'entrée, des fenêtres éclairées, des parterres bordés d'ifs taillés et des bosquets de chaque côté.</p>
+  </main>
+
+  <!-- la proposition à l'entrée : créer un compte ou visiter directement -->
+  <dialog class="entree" id="entree" aria-labelledby="entree-titre-question">
+    <div class="panneau">
+      <button class="fermer" type="button" data-fermer aria-label="Fermer">
+        <svg aria-hidden="true"><use href="#i-croix"/></svg>
+      </button>
+
+      <div class="etape" data-etape="question">
+        <p class="surtitre">Entrée libre</p>
+        <h2 id="entree-titre-question">Bienvenue au musée</h2>
+        <p>Souhaitez-vous créer un compte pour être informé des nouveautés du futur ?</p>
+        <div class="actions">
+          <button class="btn btn-plein" type="button" data-aller="compte">Créer un compte</button>
+          <a class="btn btn-ligne" href="visite.html">Visiter sans compte <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+        </div>
+      </div>
+
+      <div class="etape" data-etape="compte" hidden>
+        <p class="surtitre">Créer un compte</p>
+        <h2 id="entree-titre-compte">Restez informé</h2>
+        <p>Recevez un message quand de nouvelles réussites du futur entrent au musée.</p>
+        <form class="formulaire" novalidate>
+          <label for="entree-email">Adresse e-mail</label>
+          <input id="entree-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="entree-email-erreur">
+          <p class="erreur" id="entree-email-erreur" aria-live="polite"></p>
+          <div class="actions">
+            <button class="btn btn-plein" type="submit">Créer mon compte</button>
+            <button class="btn btn-ligne" type="button" data-aller="question">Retour</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="etape" data-etape="merci" hidden>
+        <p class="surtitre">Votre compte</p>
+        <h2 id="entree-titre-merci" data-merci-titre>C'est noté !</h2>
+        <p data-merci-texte></p>
+        <div class="actions">
+          <a class="btn btn-plein" href="visite.html">Commencer la visite <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musée des Souvenirs du Futur — 2006–2046</title>
+  <meta name="description" content="Un musée numérique gratuit : quarante ans de réussites humaines, de 2006 à 2046, dans un palais à la française.">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="preload" as="image" href="../assets/facade-1920.webp" imagesrcset="../assets/facade-1280.webp 1280w, ../assets/facade-1920.webp 1920w, ../assets/facade-2560.webp 2560w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="accueil">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="banniere">
+    <h1 class="marque">
+      <!-- emblème : l'horloge du dôme -->
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#d4af6a" stroke-width="2"/>
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="#d4af6a" stroke-width=".8" opacity=".6"/>
+        <path d="M24 9.5v3M24 35.5v3M9.5 24h3M35.5 24h3" stroke="#f3ede1" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M24 24 15.4 26.6" stroke="#f3ede1" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 24 29.3 35.9" stroke="#d4af6a" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="1.8" fill="#d4af6a"/>
+      </svg>
+      <span class="nom"><span class="long">Musée des </span>Souvenirs du Futur</span>
+    </h1>
+    <nav aria-label="Navigation principale">
+      <ul class="liens">
+        <li><a href="../visite.html#mode-texte">Mode texte</a></li>
+        <li><a class="principal" href="../visite.html">Visiter</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <picture class="facade">
+      <source type="image/webp" srcset="../assets/facade-1280.webp 1280w, ../assets/facade-1920.webp 1920w, ../assets/facade-2560.webp 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
+      <img src="../assets/facade-1920.jpg" srcset="../assets/facade-1280.jpg 1280w, ../assets/facade-1920.jpg 1920w, ../assets/facade-2560.jpg 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh"
+           width="2560" height="1440" fetchpriority="high"
+           alt="Le musée vu de face, un peu en hauteur, au crépuscule : un palais classique à la française en pierre claire, avec un dôme et une horloge au-dessus de l'entrée, des fenêtres éclairées, des parterres de gazon bordés d'ifs taillés et des bosquets de chaque côté.">
+    </picture>
+  </main>
+</body>
+</html>

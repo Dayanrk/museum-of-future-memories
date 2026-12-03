@@ -1,0 +1,14 @@
+# système
+.DS_Store
+
+# configuration locale (chemins de la machine)
+.claude/
+
+# sauvegardes automatiques de Blender et journaux de rendu
+*.blend1
+*.log
+
+# images des vidéos : plus d'un gigaoctet, trop lourd pour GitHub
+videos/*/images/
+videos/_ancien_rendu_defectueux/
+videos/visite_1er_etage/photos/_images_video/
