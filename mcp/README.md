@@ -33,7 +33,7 @@ Dans les commandes ci-dessous, remplace `/CHEMIN/museum-of-future-memories` par 
 ### Claude Code
 
 ```bash
-claude mcp add musee -e MUSEE_URL_SITE=http://127.0.0.1:5173/ -- node --permission --allow-fs-read=/CHEMIN/museum-of-future-memories/mcp --allow-fs-read=/CHEMIN/museum-of-future-memories/site/contenu/faits.json /CHEMIN/museum-of-future-memories/mcp/src/stdio.ts
+claude mcp add musee -e MUSEE_URL_SITE=http://127.0.0.1:5200/ -- node --permission --allow-fs-read=/CHEMIN/museum-of-future-memories/mcp --allow-fs-read=/CHEMIN/museum-of-future-memories/site/contenu/faits.json /CHEMIN/museum-of-future-memories/mcp/src/stdio.ts
 ```
 
 ### Claude Desktop, VS Code, Cursor (stdio)
@@ -51,7 +51,7 @@ Ajoute le bloc suivant à la configuration MCP de l'application. Pour Claude Des
         "--allow-fs-read=/CHEMIN/museum-of-future-memories/site/contenu/faits.json",
         "/CHEMIN/museum-of-future-memories/mcp/src/stdio.ts"
       ],
-      "env": { "MUSEE_URL_SITE": "http://127.0.0.1:5173/" }
+      "env": { "MUSEE_URL_SITE": "http://127.0.0.1:5200/" }
     }
   }
 }
@@ -78,7 +78,7 @@ claude mcp add --transport http musee http://127.0.0.1:8787/mcp --header "Author
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `MUSEE_URL_SITE` | `http://127.0.0.1:5173/` | Adresse du site, pour les liens `index.html#fait-N` et les images. Une fois le site en ligne, mets son URL. |
+| `MUSEE_URL_SITE` | `http://127.0.0.1:5200/` | Adresse du site, pour les liens `index.html#fait-N` et les images. Par défaut, le serveur du musée (`cd serveur && npm start`). Une fois le site en ligne, mets son URL. |
 | `MUSEE_FAITS` | `../site/contenu/faits.json` | Catalogue à lire. Si tu le changes, change aussi `--allow-fs-read`. |
 | `MUSEE_APPELS_PAR_MINUTE`, `MUSEE_RAFALE` | 120, 40 | Limite de débit (par processus en stdio, par adresse en HTTP). |
 | `MUSEE_MCP_JETON` | aucun | **Obligatoire en HTTP.** Jeton exigé dans `Authorization: Bearer`. |
@@ -109,7 +109,9 @@ Une valeur invalide (URL, nombre, jeton trop court) arrête le serveur au démar
 | MCP 2026-07-28 | Testé : stdio, HTTP, en mémoire. |
 | MCP 2025-11-25 (`initialize`) | Testé : stdio et en mémoire ; suite de conformité officielle (7 scénarios applicables réussis). |
 | HTTP+SSE (2024) | Non servi (déprécié). |
-| Claude Code 2.1 (stdio) | Testé par les évaluations agentiques (`tests/evals.ts`). |
+| Claude Code 2.1 | Testé en stdio et en HTTP avec jeton (`tests/evals.ts`, `tests/clients-reels.ts`). |
+| MCP Inspector 2.17 (CLI) | Testé en stdio et en HTTP avec jeton (`tests/clients-reels.ts`). |
+| Serveur du musée (`serveur/`) | Testé : les liens et les images renvoyés s'ouvrent sur le site qu'il sert. |
 | Claude Desktop, VS Code, Cursor | À tester. |
 | macOS, Node 25.8 | Testé. Linux : CI prête (Node 25 et 26), pas encore exécutée. Windows : non testé. |
 
@@ -118,7 +120,7 @@ Une valeur invalide (URL, nombre, jeton trop court) arrête le serveur au démar
 - **Contenu non vérifié.** Les textes des faits réels n'ont pas encore de sources vérifiées : le serveur le dit à l'agent, mais une date ou un chiffre peut être faux.
 - **Mot-clé littéral.** Tous les mots du mot-clé doivent figurer dans le fait : « Afrique » ne trouve pas « Guinée ».
 - **Limite de débit par instance.** Derrière plusieurs instances HTTP, il faut une limite partagée à l'entrée.
-- **Liens en local.** Avec la valeur par défaut, les liens pointent vers `127.0.0.1:5173` et ne marchent que si le site tourne en local (`python3 -m http.server 5173 --directory site`).
+- **Liens en local.** Avec la valeur par défaut, les liens pointent vers `127.0.0.1:5200` et ne s'ouvrent que si le serveur du musée tourne sur la même machine (`cd serveur && npm start`). Pour des liens partageables, il faut mettre le site en ligne et régler `MUSEE_URL_SITE`.
 - **`--allow-net` expérimental.** Node 25 affiche un avertissement en mode HTTP (sur stderr, sans effet sur le protocole).
 
 ## Dépannage
@@ -142,6 +144,7 @@ Une valeur invalide (URL, nombre, jeton trop court) arrête le serveur au démar
 | `npm run sbom` | Nomenclature logicielle CycloneDX. |
 | `bash tests/charge.sh` | Test de charge HTTP avec l'Inspector officiel, comparé à `tests/charge-reference.json`. |
 | `node tests/evals.ts` | 10 évaluations par un agent Claude réel. Consomme des tokens sur ton compte. |
+| `node tests/clients-reels.ts` | Bout en bout : site servi par `serveur/`, Inspector et Claude Code en stdio et en HTTP, liens vérifiés. `--sans-agent` pour ne pas consommer de tokens. |
 
 Toute modification d'un nom, d'une description, d'un schéma ou d'une annotation d'outil fait échouer le test d'instantané (`tests/catalogue-outils.json`). C'est voulu : un changement de définition passe par une nouvelle version et une mise à jour du CHANGELOG. Après validation, on régénère l'instantané avec `MAJ_INSTANTANE=1 npm test`.
 

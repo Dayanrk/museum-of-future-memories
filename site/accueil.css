@@ -9,6 +9,16 @@
   --texte-doux: rgba(255, 255, 255, .8);
   --erreur: #ffb4a8;
   --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* fenêtre du compte (compte.css) dans le style de l'accueil : blanc, angles droits, capitales */
+  --cpt-accent: #ffffff;
+  --cpt-sur-accent: #0b0f1a;
+  --cpt-rayon: 0;
+  --cpt-rayon-panneau: 0;
+  --cpt-rayon-champ: 0;
+  --cpt-fond: rgba(11, 15, 26, .88);
+  --cpt-taille-btn: .88rem;
+  --cpt-espace-btn: .07em;
+  --cpt-casse-btn: uppercase;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -33,7 +43,7 @@ img { display: block; }
 
 /* l'image, plein écran (même cadrage qu'avant). La « scène » reproduit object-fit: cover à la main
    (16:9, centrée en largeur, calée à 62 % en hauteur) pour que la porte reste sous son bouton. */
-.facade { position: fixed; inset: 0; overflow: hidden; container-type: size; --py: .62; }
+.ecran { position: fixed; inset: 0; overflow: hidden; container-type: size; --py: .62; }
 .scene {
   position: absolute;
   width: max(100cqw, 100cqh * 16 / 9);
@@ -43,26 +53,52 @@ img { display: block; }
 }
 .scene picture, .scene img { display: block; width: 100%; height: 100%; }
 
+/* ---------- les plans empilés : façade (fond), hall, vidéos de transition ---------- */
+/* chaque vidéo commence EXACTEMENT sur l'image du lieu de départ et finit EXACTEMENT sur celle d'arrivée
+   (outils/raccorder_transition.py). Il n'y a donc jamais deux plans à moitié visibles en même temps :
+   - data-fond = l'image fixe affichée sous la vidéo : celle du départ, puis celle d'arrivée dès que la vidéo est finie ;
+   - la vidéo apparaît d'un coup sur sa première image, et s'efface à la fin sur une image identique. */
+.plan { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plan-hall, .plan-video { opacity: 0; }
+.ecran[data-fond="hall"] .plan-hall { opacity: 1; }
+.plan-video { object-fit: cover; background: transparent; pointer-events: none; transition: opacity .3s ease-out; }
+.plan-video.joue { opacity: 1; transition: none; }
+/* sans vidéo (animations réduites, vidéo indisponible) : fondu direct d'une image à l'autre */
+.ecran.fondu .plan-hall { transition: opacity .6s ease-out; }
+/* la porte n'existe que devant la façade */
+.porte { transition: opacity .3s ease-out, visibility 0s linear 0s; }
+.ecran:not([data-scene="facade"]) .porte { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease-out, visibility 0s linear .2s; }
+
 /* voile très léger en haut, seulement pour que le titre reste lisible */
-.facade::after {
+.ecran::after {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; pointer-events: none;
   background: linear-gradient(180deg, rgba(5, 8, 16, .55) 0%, rgba(5, 8, 16, .22) 55%, rgba(5, 8, 16, 0) 100%);
 }
 
-/* le titre en haut : trois cases séparées par des lignes fines */
+/* le titre en haut : quatre cases séparées par des lignes fines */
+/* trois zones : le nom du musée à gauche, le lieu exactement au centre de l'écran, tous les liens à droite */
 .haut {
   position: fixed; inset: 0 0 auto 0; z-index: 10;
-  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   border-bottom: 1px solid var(--ligne);
 }
-.haut > * {
-  display: flex; align-items: center; min-height: 68px; padding: 0 clamp(1.25rem, 2.5vw, 2.25rem);
-  font-size: clamp(1.05rem, 1.35vw, 1.3rem); font-weight: 400; letter-spacing: .02em; line-height: 1.2;
+.haut > *, .actions-haut > * {
+  display: flex; align-items: center; min-height: 64px; margin: 0; padding: 0 clamp(1rem, 2.2vw, 2rem);
+  font-size: clamp(.8rem, .92vw, .92rem); font-weight: 400; letter-spacing: .1em; line-height: 1.2;
   text-transform: uppercase; text-shadow: 0 1px 10px rgba(0, 0, 0, .45);
 }
-.haut > * + * { border-left: 1px solid var(--ligne); }
+.haut h1 { font-size: clamp(.86rem, 1vw, 1rem); font-weight: 500; letter-spacing: .12em; }
+.haut .centre { justify-content: center; text-align: center; padding: 0 clamp(1.5rem, 3.5vw, 3.5rem); white-space: nowrap;
+  border-left: 1px solid var(--ligne); border-right: 1px solid var(--ligne); }
+/* devant la façade, pas de lieu : la case du centre disparaît (sans laisser de trait au milieu) */
+.haut .centre:empty { padding: 0; border: 0; }
+.actions-haut { justify-content: flex-end; padding: 0; }
+.actions-haut > * + * { border-left: 1px solid var(--ligne); }
+.haut .comptes { gap: clamp(1rem, 2vw, 1.75rem); }
 .haut .droite { justify-content: flex-end; }
-.haut a { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; text-decoration: none; }
+.haut .retour svg { transform: rotate(180deg); }
+.haut [hidden] { display: none; }
+.haut a { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; text-decoration: none; white-space: nowrap; }
 .haut a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .haut svg { width: 18px; height: 18px; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .45)); }
 
@@ -107,76 +143,117 @@ img { display: block; }
 .porte:focus-visible .porte-texte { outline: 2px solid var(--blanc); outline-offset: 3px; }
 .porte:active .porte-texte { transform: translateX(-50%) scale(.97); }
 
-/* ---------- la fenêtre « créer un compte » ---------- */
-.entree {
-  width: min(92vw, 460px); max-width: none; max-height: calc(100dvh - 2rem); padding: 0; margin: auto;
-  border: 1px solid var(--ligne); background: rgba(11, 15, 26, .86); color: var(--blanc);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+/* ---------- « Passer » pendant une transition ---------- */
+.passer {
+  position: fixed; right: clamp(1rem, 2.5vw, 2.25rem); bottom: clamp(1rem, 3vh, 2rem); z-index: 10;
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem;
+  font: 500 .85rem/1 var(--police); letter-spacing: .08em; text-transform: uppercase; color: var(--blanc);
+  background: rgba(11, 15, 26, .45); border: 1px solid var(--ligne-forte); cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: fondu .4s ease-out;
+  transition: background-color .2s ease-out, border-color .2s ease-out;
 }
-.entree::backdrop { background: rgba(5, 8, 16, .5); }
-.entree[open] { animation: apparition .22s ease-out; }
-.entree[open]::backdrop { animation: fondu .22s ease-out; }
-@keyframes apparition { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.passer svg { width: 16px; height: 16px; }
+.passer:hover { background: rgba(11, 15, 26, .7); border-color: var(--blanc); }
+.passer[hidden] { display: none; }
 @keyframes fondu { from { opacity: 0; } }
 
-.panneau { position: relative; padding: 2.1rem 2rem 2rem; }
-.fermer {
-  position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center;
-  width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--texte-doux); cursor: pointer;
-  transition: color .2s ease-out;
-}
-.fermer:hover { color: var(--blanc); }
-.fermer svg { width: 20px; height: 20px; }
-
-.etape > * + * { margin-top: .85rem; }
-.surtitre { font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--texte-doux); }
-.entree h2 { margin-top: .5rem; padding-right: 2rem; font-size: 1.6rem; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
-.etape p:not(.surtitre):not(.erreur) { color: var(--texte-doux); line-height: 1.55; }
-.etape strong { color: var(--blanc); font-weight: 500; word-break: break-all; }
-
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
-.btn {
-  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: 48px; padding: 0 1.25rem; border: 1px solid; border-radius: 0;
-  font: 500 .88rem/1 var(--police); letter-spacing: .07em; text-transform: uppercase; text-decoration: none;
-  cursor: pointer; touch-action: manipulation;
-  transition: background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out, transform .1s ease-out;
-}
-.btn svg { width: 16px; height: 16px; }
-.btn:active { transform: scale(.98); }
-.btn-plein { background: var(--blanc); border-color: var(--blanc); color: var(--nuit); }
-.btn-plein:hover { background: rgba(255, 255, 255, .86); }
-.btn-ligne { background: transparent; border-color: var(--ligne-forte); color: var(--blanc); }
-.btn-ligne:hover { border-color: var(--blanc); background: rgba(255, 255, 255, .06); }
-
-.formulaire { margin-top: 1.4rem; }
-.formulaire label { display: block; margin-bottom: .45rem; font-size: .9rem; font-weight: 500; }
-.formulaire input {
-  display: block; width: 100%; min-height: 48px; padding: 0 .95rem;
-  border: 1px solid rgba(255, 255, 255, .32); border-radius: 0; background: rgba(255, 255, 255, .06);
-  color: var(--blanc); font: 400 1rem/1.2 var(--police);
-  transition: border-color .2s ease-out, background-color .2s ease-out;
-}
-.formulaire input:hover { border-color: var(--ligne-forte); }
-.formulaire input:focus { border-color: var(--blanc); background: rgba(255, 255, 255, .09); }
-.formulaire input:focus-visible { outline-offset: 2px; border-radius: 0; }
-.formulaire input[aria-invalid="true"] { border-color: var(--erreur); }
-.erreur { min-height: 1.3em; margin-top: .45rem; color: var(--erreur); font-size: .875rem; }
-.erreur:empty { min-height: 0; margin-top: 0; }
-
 @media (max-width: 700px) {
-  .haut { grid-template-columns: 1fr auto; }
+  /* deux lignes : le nom du musée, puis les liens (compte à gauche, entrer / ressortir à droite) */
+  .haut { grid-template-columns: 1fr; }
   .haut .centre { display: none; }
-  .haut > * { min-height: 60px; padding: 0 1rem; font-size: .8rem; letter-spacing: .01em; }
-  .facade { --py: .58; }
+  .haut h1 { border-bottom: 1px solid var(--ligne); }
+  .actions-haut { justify-content: space-between; }
+  .haut > *, .actions-haut > * { min-height: 52px; padding: 0 1rem; font-size: .76rem; letter-spacing: .06em; }
+  .haut h1 { font-size: .82rem; }
+  .actions-haut { padding: 0; }
+  .haut .comptes { gap: .9rem; }
+  .ecran { --py: .58; }
   .porte-texte { font-size: .8rem; }
-  .panneau { padding: 1.9rem 1.4rem 1.5rem; }
-  .entree h2 { font-size: 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .porte::before { animation: none; opacity: 1; }
-  .entree[open], .entree[open]::backdrop { animation: none; }
-  .porte-texte svg, .btn { transition: none; }
+  .porte-texte svg { transition: none; }
+  /* pas de vidéo de déplacement (mal des transports) : un simple fondu d'un lieu à l'autre */
+  .passer { animation: none; }
 }
+
+/* ---------- l'introduction, dans le hall : quelques faits choisis par étage (pas tous) ----------
+   Posée sur le sol du hall, juste au-dessus de « Commencer la visite », dans le style de la bande du haut :
+   lignes fines, capitales espacées, verre sombre. Chaque fait ouvre sa vitrine (vitrine.js). */
+.intro {
+  --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --haut: 64px;                                                  /* hauteur de la bande du haut */
+  --bas: calc(clamp(1.5rem, 6vh, 3.5rem) + 50px + .85rem);       /* juste au-dessus de « Commencer la visite » */
+  position: absolute; z-index: 4; left: 50%; bottom: var(--bas); transform: translateX(-50%);
+  width: min(980px, 100% - 2.5rem);
+  max-height: calc(100cqh - var(--haut) - var(--bas) - 1rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(.9rem, 2.2vh, 1.4rem) clamp(1.1rem, 2.2vw, 1.8rem);
+  background: rgba(11, 15, 26, .68); border: 1px solid var(--ligne-forte);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .65);
+  animation: intro-apparait .7s ease-out .1s both;
+}
+.intro[hidden] { display: none; }
+@keyframes intro-apparait { from { opacity: 0; transform: translate(-50%, 14px); } }
+.intro sup { font-size: .68em; line-height: 0; }
+
+.intro-tete { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+.intro hgroup { margin: 0; }
+.intro-sur { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--texte-doux); }
+.intro h2 { margin-top: .25rem; font: 600 clamp(1.3rem, 2vw, 1.75rem)/1.12 var(--serif); letter-spacing: -.005em; text-wrap: balance; }
+.intro-texte { font: 400 clamp(.84rem, .92vw, .93rem)/1.45 var(--serif); color: rgba(255, 255, 255, .86); text-wrap: pretty; }
+
+.intro-etages {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(.6rem, 1.6vh, 1rem); border-top: 1px solid var(--ligne);
+}
+.intro-etage { padding: .6rem clamp(.8rem, 1.6vw, 1.4rem) 0; }
+.intro-etage:first-child { padding-left: 0; }
+.intro-etage:last-child { padding-right: 0; }
+.intro-etage + .intro-etage { border-left: 1px solid var(--ligne); }
+.intro h3 {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem .75rem;
+  margin: 0 0 .25rem; font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+}
+.intro h3 .intro-dates { font-weight: 400; letter-spacing: .06em; color: var(--texte-doux); }
+.intro ul { list-style: none; margin: 0; padding: 0; }
+.intro li button {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; width: 100%; min-height: 34px; padding: .25rem 0;
+  border: 0; background: none; color: var(--blanc); cursor: pointer; text-align: left;
+  font: 400 clamp(.86rem, .95vw, .95rem)/1.3 var(--serif);
+}
+.intro li + li button { border-top: 1px solid rgba(255, 255, 255, .12); }
+.intro li button span { flex: none; font: 400 .76rem/1 var(--police); font-variant-numeric: tabular-nums; color: var(--texte-doux); }
+.intro li button:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.intro li button:focus-visible { outline-offset: 2px; border-radius: 0; }
+
+@media (max-width: 760px) {
+  .intro { width: calc(100% - 1.5rem); }
+  .intro-tete { grid-template-columns: 1fr; }
+  .intro-texte { margin-top: .4rem; }
+  .intro-etages { grid-template-columns: 1fr; }
+  .intro-etage, .intro-etage:first-child, .intro-etage:last-child { padding: .7rem 0 0; }
+  .intro-etage + .intro-etage { border-left: 0; border-top: 1px solid var(--ligne); margin-top: .5rem; }
+  .intro li:nth-child(n+3) { display: none; }      /* petit écran : deux faits par étage, pour garder le hall visible */
+}
+@media (max-width: 700px) { .intro { --haut: 104px; } }      /* la bande du haut passe sur deux lignes */
+@media (prefers-reduced-motion: reduce) { .intro { animation: none; } }
+.a11y-calme .intro { animation: none; }
+
+/* planche d'icônes SVG (<symbol>) : hors du flux, sans attribut style (Content-Security-Policy) */
+.sprite { position: absolute; }
+
+/* liens légaux (mentions, confidentialité, cookies) : discrets, tout en bas, sur toutes les vues de l'accueil */
+.pied-accueil {
+  position: fixed; inset: auto 0 0 0; z-index: 10; pointer-events: none; padding-top: 1.1rem;
+  background: linear-gradient(to top, rgba(11, 15, 26, .82), rgba(11, 15, 26, .45) 55%, rgba(11, 15, 26, 0));
+}
+.pied-accueil ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4rem; margin: 0; padding: 0 1rem .15rem; list-style: none; }
+.pied-accueil a {
+  pointer-events: auto; display: inline-flex; align-items: center; min-height: 24px;
+  color: var(--texte-doux); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .9), 0 0 2px rgba(0, 0, 0, .9);
+}
+.pied-accueil a:hover, .pied-accueil a:focus-visible { color: var(--blanc); text-decoration: underline; text-underline-offset: 4px; }

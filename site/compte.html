@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon espace — Musée des Souvenirs du Futur</title>
+  <meta name="description" content="Votre espace visiteur : réglages d'accessibilité, progression de la visite, pièces favorites et billet souvenir.">
+  <meta name="theme-color" content="#0b0f1a">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="same-origin">
+  <link rel="stylesheet" href="assets/polices/polices.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="compte.css">
+  <link rel="stylesheet" href="espace.css">
+  <script src="compte.js?v=3"></script>
+  <script src="espace.js?v=3" defer></script>
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-acces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></symbol>
+      <symbol id="i-compte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></symbol>
+      <symbol id="i-visite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v9h14v-9M9 19v-5h6v5"/></symbol>
+      <symbol id="i-etoile" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="banniere">
+    <a class="marque" href="index.html" aria-label="Musée des Souvenirs du Futur, accueil">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#d4af6a" stroke-width="2"/>
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="#d4af6a" stroke-width=".8" opacity=".6"/>
+        <path d="M24 9.5v3M24 35.5v3M9.5 24h3M35.5 24h3" stroke="#f3ede1" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M24 24 15.4 26.6" stroke="#f3ede1" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 24 29.3 35.9" stroke="#d4af6a" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="1.8" fill="#d4af6a"/>
+      </svg>
+      <span class="nom"><span class="long">Musée des </span>Souvenirs du Futur</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="liens">
+        <li><a href="visite.html#mode-texte" data-cpt="reglages" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-acces"/></svg><span class="lib">Accessibilité</span></a></li>
+        <li><a href="compte.html" aria-current="page"><svg aria-hidden="true"><use href="#i-compte"/></svg><span class="lib">Mon espace</span></a></li>
+        <li><a class="principal" href="index.html#hall"><svg aria-hidden="true"><use href="#i-visite"/></svg><span class="lib">Visiter</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenu" class="espace">
+    <div class="conteneur">
+      <div class="visite-titre">
+        <p class="fil"><a href="index.html">Accueil</a> › Mon espace</p>
+        <h1 data-espace-titre>Mon espace</h1>
+        <p data-espace-intro>Votre compte est facultatif : la visite reste libre et gratuite.</p>
+      </div>
+
+      <!-- sans compte (et sans JavaScript) -->
+      <section class="bloc invite" data-invite>
+        <h2>Le musée se souvient de vous</h2>
+        <ul class="atouts">
+          <li><b>Vos réglages d'accessibilité</b>, retrouvés à chaque visite : texte plus grand, contraste, aucune animation, lecture à voix haute…</li>
+          <li><b>Votre progression</b> : le musée retient les faits que vous avez vus et vous fait reprendre au dernier.</li>
+          <li><b>Vos favoris</b> : sous chaque fait, touchez « Garder en favori » pour le retrouver ici.</li>
+          <li><b>Votre billet souvenir</b>, à imprimer à la fin de la visite.</li>
+        </ul>
+        <noscript><p class="avertissement">Le compte a besoin de JavaScript. La <a href="visite.html">visite</a> et le <a href="visite.html#mode-texte">mode texte</a> fonctionnent sans.</p></noscript>
+        <div class="actions-espace">
+          <a class="btn btn-or" href="#" data-cpt="inscription">Créer un compte</a>
+          <a class="btn btn-ligne" href="#" data-cpt="connexion">Se connecter</a>
+          <a class="lien-simple" href="index.html#hall">Visiter sans compte</a>
+        </div>
+      </section>
+
+      <!-- avec un compte : rempli par espace.js -->
+      <div class="grille-espace" data-connecte hidden>
+        <section class="bloc" aria-labelledby="t-visite">
+          <h2 id="t-visite">Ma visite</h2>
+          <div data-ma-visite></div>
+        </section>
+
+        <section class="bloc" aria-labelledby="t-reglages">
+          <h2 id="t-reglages">Mes réglages d'accessibilité</h2>
+          <ul class="puces" data-mes-reglages></ul>
+          <div class="actions-espace">
+            <button class="btn btn-or btn-petit" type="button" data-cpt="reglages">Modifier mes réglages</button>
+            <button class="btn btn-ligne btn-petit" type="button" data-questionnaire>Refaire le questionnaire</button>
+          </div>
+        </section>
+
+        <section class="bloc large" aria-labelledby="t-favoris">
+          <h2 id="t-favoris">Mes favoris</h2>
+          <div data-mes-favoris></div>
+        </section>
+
+        <section class="bloc large" id="billet" aria-labelledby="t-billet">
+          <h2 id="t-billet">Mon billet souvenir</h2>
+          <p class="aide-bloc">Un souvenir de votre passage, à imprimer ou à enregistrer en PDF.</p>
+          <div data-billet></div>
+          <div class="actions-espace">
+            <button class="btn btn-or btn-petit" type="button" data-imprimer>Imprimer ou enregistrer en PDF</button>
+          </div>
+        </section>
+
+        <section class="bloc large" aria-labelledby="t-compte">
+          <h2 id="t-compte">Mon compte</h2>
+          <dl class="infos" data-infos></dl>
+          <p class="aide-bloc" data-ou-stocke>Nous ne gardons que vos réglages, jamais vos réponses au questionnaire.</p>
+          <p class="aide-bloc">Vos droits (accès, rectification, effacement…) et tout ce que le musée fait de vos données : <a href="confidentialite.html">politique de confidentialité</a>.</p>
+          <p class="aide-bloc" data-statut-compte role="status" hidden></p>
+          <div class="actions-espace">
+            <button class="btn btn-ligne btn-petit" type="button" data-cpt="infos" aria-haspopup="dialog">Modifier mes informations</button>
+            <button class="btn btn-ligne btn-petit" type="button" data-cpt="motdepasse" aria-haspopup="dialog">Changer de mot de passe</button>
+            <button class="btn btn-ligne btn-petit" type="button" data-exporter>Télécharger mes données</button>
+            <button class="btn btn-ligne btn-petit" type="button" data-deconnexion>Se déconnecter</button>
+            <button class="btn btn-danger btn-petit" type="button" data-suppression>Supprimer mon compte</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>Musée des Souvenirs du Futur · Nuit de l'Info 2026</p>
+      <ul class="pied-liens">
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+        <li><a href="confidentialite.html#cookies">Cookies et stockage</a></li>
+        <li><a href="index.html">Retour à l'accueil</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

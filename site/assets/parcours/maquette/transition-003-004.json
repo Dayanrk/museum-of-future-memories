@@ -1,0 +1,4 @@
+{"de": 3, "vers": 4,
+ "depart": "fait-003.png", "milieu": "milieu-003-004.png", "arrivee": "fait-004.png",
+ "arrivee_faite_par": "agent 4",
+ "trajet": "Le visiteur quitte la vitrine du fait 3, traverse S_E vers l'est, passe la porte (22, -29) et entre dans la salle SE face au grand socle du fait 4."}

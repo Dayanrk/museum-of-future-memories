@@ -12,3 +12,10 @@
 videos/*/images/
 videos/_ancien_rendu_defectueux/
 videos/visite_1er_etage/photos/_images_video/
+
+# images brutes des objets (fond transparent, 2k) : plus de 500 Mo, le site utilise les WebP de site/assets/trophees/objets
+sources/objets-bruts/
+
+# serveur : base des comptes (données personnelles, jamais dans git) et dépendances
+serveur/donnees/
+serveur/node_modules/

@@ -187,9 +187,12 @@ export class SourceCatalogue {
 
 // ---------- adresses du site ----------
 
-/** Base des liens vers le musée (MUSEE_URL_SITE), avec une barre finale. */
+/**
+ * Base des liens vers le musée (MUSEE_URL_SITE), avec une barre finale. Par défaut, le
+ * serveur du musée (serveur/, `npm start`), qui sert le site et les comptes sur le port 5200.
+ */
 export function urlSite(): URL {
-    const brut = process.env.MUSEE_URL_SITE || 'http://127.0.0.1:5173/';
+    const brut = process.env.MUSEE_URL_SITE || 'http://127.0.0.1:5200/';
     let url: URL;
     try {
         url = new URL(brut);

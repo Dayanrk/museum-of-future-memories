@@ -6,14 +6,14 @@
   <title>Visite du 1er étage, 2016–2026 — Musée des Souvenirs du Futur</title>
   <meta name="description" content="Visitez le 1er étage du Musée des Souvenirs du Futur en photos ou en mode texte : 32 réussites humaines de 2016 à 2026.">
   <meta name="theme-color" content="#0b0f1a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="same-origin">
+  <link rel="stylesheet" href="../assets/polices/polices.css">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js")</script>
+  <script src="js-actif.js"></script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -355,45 +355,10 @@
   <footer class="pied">
     <div class="conteneur">
       <p>Musée des Souvenirs du Futur · Nuit de l'Info 2026</p>
-      <p>Images réalisées avec Blender · <a href="index.html">Retour à l'accueil</a></p>
+      <p>Images réalisées avec Blender · <a href="index.html">Retour à l'accueil</a> · <a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a> · <a href="../confidentialite.html#cookies">Cookies et stockage</a></p>
     </div>
   </footer>
 
-  <script>
-  (() => {
-    const vues = [...document.querySelectorAll(".vue")];
-    const liens = [...document.querySelectorAll(".sommaire a[href^='#vue-']")];
-    const [prec, suiv] = document.querySelectorAll(".commandes button");
-    const position = document.querySelector(".commandes .position");
-    let i = 0;
-
-    function montrer(n, depuisAdresse) {
-      i = Math.max(0, Math.min(vues.length - 1, n));
-      vues.forEach((v, k) => v.classList.toggle("active", k === i));
-      liens.forEach((a, k) => k === i ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"));
-      prec.disabled = i === 0;
-      suiv.disabled = i === vues.length - 1;
-      const titre = vues[i].querySelector("h2").textContent;
-      position.textContent = `Étape ${i + 1} sur ${vues.length} : ${titre}`;
-      if (!depuisAdresse) history.replaceState(null, "", `#vue-${i + 1}`);
-      const suivante = vues[i + 1] && vues[i + 1].querySelector("img");
-      if (suivante) suivante.loading = "eager";   // précharge la photo suivante
-    }
-
-    // si la photo est sortie de l'écran (on a cliqué en bas), on remonte jusqu'à elle, sans animation
-    const zone = document.querySelector(".visionneuse");
-    const voirPhoto = () => { if (zone.getBoundingClientRect().top < 0) zone.scrollIntoView({ block: "start" }); };
-    prec.addEventListener("click", () => { montrer(i - 1); voirPhoto(); });
-    suiv.addEventListener("click", () => { montrer(i + 1); voirPhoto(); });
-    liens.forEach((a, k) => a.addEventListener("click", e => { e.preventDefault(); montrer(k); voirPhoto(); }));
-    document.addEventListener("keydown", e => {
-      if (e.target.closest("input, textarea, select, summary") || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === "ArrowRight") montrer(i + 1);
-      if (e.key === "ArrowLeft") montrer(i - 1);
-    });
-    const depart = /^#vue-(\d+)$/.exec(location.hash);
-    montrer(depart ? +depart[1] - 1 : 0, true);
-  })();
-  </script>
+  <script src="visite.js"></script>
 </body>
 </html>

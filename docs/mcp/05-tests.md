@@ -73,6 +73,29 @@ Constats en relisant les réponses :
 - **Tâche réservée E8 (Afrique).** L'agent a contourné la limite du mot-clé littéral avec deux recherches et a trouvé les 8 faits attendus.
 - **Limite de la mesure.** Un seul modèle et un seul hôte, une seule exécution par tâche, notation par mots-clés. Le référentiel recommande de relancer l'ensemble à chaque changement de description, et sur chaque modèle et chaque client visés.
 
+## Tests de bout en bout avec de vrais clients (backend terminé)
+
+Lancés le 4 décembre 2026, une fois le serveur du musée (`serveur/`, comptes visiteurs et site) terminé. Commande : `node tests/clients-reels.ts`.
+
+Le script démarre le serveur du musée sur un port libre, avec une base en mémoire : il n'écrit rien dans les vraies données. Il démarre aussi le serveur MCP en HTTP avec un jeton, puis interroge le MCP avec de vrais clients.
+
+**Résultat : 22 vérifications réussies sur 22.**
+
+| Client | Transport | Vérifié |
+|---|---|---|
+| — | — | Le site démarre sur le serveur du musée ; `/api/sante` répond 200. |
+| MCP Inspector 2.17 (CLI) | stdio, sous `--permission` | `tools/list` (les 3 outils) ; recherche Santé 2010–2015 → faits 4, 5, 8, 9, 10, 11 ; lecture des faits 1 (réel) et 71 (imaginé) ; parcours de 5 faits ; ressource `musee://plan` ; prompt `preparer_visite`. |
+| MCP Inspector 2.17 (CLI) | HTTP avec jeton | Les mêmes six vérifications. Une requête sans jeton est refusée. |
+| — | — | Les liens `index.html#fait-N` et les images renvoyés par le MCP s'ouvrent sur le site servi par le backend (200, `image/webp`). Les 100 faits ont maintenant une image. |
+| Claude Code 2.1.336 (sonnet) | stdio | Question réelle (« visite pour une classe de 5e sur la santé, 5 faits avec liens, dire lesquels sont imaginés ») : 1 appel (`musee_proposer_parcours`), 0 erreur, 5 liens, tous ouverts sur le site. Les 2 faits imaginés sont étiquetés « IMAGINÉ ». |
+| Claude Code 2.1.336 (sonnet) | HTTP avec jeton | Même question, même résultat : 1 appel, 0 erreur, 5 liens ouverts. |
+
+Constats en lisant la réponse de Claude Code :
+
+- **Ce qui marche.** Il sépare les réussites réelles des souvenirs du futur, reprend l'avertissement sur les sources non vérifiées et ajoute une question pour la classe.
+- **Liens locaux.** Il signale de lui-même que les liens pointent vers `127.0.0.1` et ne s'ouvriront pas sur les appareils des élèves. Cela confirme l'intérêt de mettre le site en ligne (`SUGGESTIONS.md`, n° 2).
+- **Adresse par défaut changée.** Le serveur du musée sert désormais le site sur le port 5200 : c'est devenu l'adresse par défaut des liens du MCP (`MUSEE_URL_SITE`), au lieu de 5173.
+
 ## Intégration continue
 
 `.github/workflows/mcp.yml`, sur Node 25 et 26 : vérification des types, tests, audit des dépendances, suite de conformité, test de fumée Inspector, test de charge. Les actions sont épinglées par empreinte de commit.
@@ -81,7 +104,7 @@ Constats en relisant les réponses :
 
 ## Tests manuels restant à faire
 
-Ils reviennent à l'utilisateur, critère 45 `en attente` :
+Claude Code et l'Inspector sont testés (section précédente). Les hôtes suivants restent à la charge de l'utilisateur, critère 45 `en attente` :
 
 1. **Claude Desktop :** ajouter la configuration stdio du README, redémarrer, puis demander « Quelles réussites en santé entre 2010 et 2015 ? ». Attendu : faits 4, 5, 8, 9, 10, 11, avec des liens.
 2. **VS Code (Copilot, mode agent) :** même configuration dans `.vscode/mcp.json`, même question.

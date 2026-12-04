@@ -27,7 +27,7 @@ Source des données : `site/contenu/faits.json`, lu à chaque appel (jamais modi
 ### Éléments communs
 
 - **Nature d'un fait.** Chaque fait porte `nature` : `réel` ou `imaginé`, déduit du champ `imagine` de `faits.json`, jamais du numéro. Un fait imaginé porte aussi `mention: "Souvenir du futur — fait imaginé, pas un événement réel."`, reprise mot pour mot dans le texte renvoyé.
-- **Lien.** `lien` = `<MUSEE_URL_SITE>index.html#fait-N`, le format d'adresse de la vitrine (`site/vitrine.js`, l. 109–115 et 136–140). Par défaut `MUSEE_URL_SITE` vaut `http://127.0.0.1:5173/`, le serveur local du site ; une fois le site en ligne, il suffit de changer la variable.
+- **Lien.** `lien` = `<MUSEE_URL_SITE>index.html#fait-N`, le format d'adresse de la vitrine (`site/vitrine.js`, l. 109–115 et 136–140). Par défaut `MUSEE_URL_SITE` vaut `http://127.0.0.1:5200/`, le serveur du musée (`serveur/`), qui sert le site depuis le 4 décembre 2026 (5173 à la conception) ; une fois le site en ligne, il suffit de changer la variable.
 - **Sortie.** Chaque outil déclare un `outputSchema`, renvoie un `structuredContent` qui le respecte et ajoute un bloc texte Markdown court qui en est le miroir (critère 7).
 - **Ordre.** Les faits sont toujours rendus dans l'ordre de la visite (numéro croissant).
 - **Annotations** (identiques pour les trois outils, critère 9) : `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false` (catalogue fermé, aucun accès extérieur), plus un `title` propre à chaque outil.
@@ -64,7 +64,7 @@ Source des données : `site/contenu/faits.json`, lu à chaque appel (jamais modi
     "faits": [
       { "numero": 4, "titre": "L’hépatite C devient guérissable", "annee": 2013,
         "theme": "Santé", "etage": "Rez-de-chaussée", "nature": "réel",
-        "lien": "http://127.0.0.1:5173/index.html#fait-4" }
+        "lien": "http://127.0.0.1:5200/index.html#fait-4" }
     ],
     "has_more": false,
     "next_cursor": null,
@@ -104,7 +104,7 @@ Source des données : `site/contenu/faits.json`, lu à chaque appel (jamais modi
         "nature": "imaginé",
         "mention": "Souvenir du futur — fait imaginé, pas un événement réel.",
         "resume": "En 2027, des personnes paralysées…",
-        "lien": "http://127.0.0.1:5173/index.html#fait-71",
+        "lien": "http://127.0.0.1:5200/index.html#fait-71",
         "image": null,
         "precedent": { "numero": 70, "titre": "…" },
         "suivant": { "numero": 72, "titre": "…" } }
@@ -145,7 +145,7 @@ Source des données : `site/contenu/faits.json`, lu à chaque appel (jamais modi
     "etapes": [
       { "ordre": 1, "numero": 2, "titre": "La Grande Muraille verte", "annee": 2007,
         "theme": "Planète", "etage": "Rez-de-chaussée", "nature": "réel", "mention": null,
-        "resume": "…", "lien": "http://127.0.0.1:5173/index.html#fait-2" }
+        "resume": "…", "lien": "http://127.0.0.1:5200/index.html#fait-2" }
     ],
     "total_candidats": 26,
     "remarque": null

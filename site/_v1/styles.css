@@ -349,3 +349,6 @@ p { margin: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .heros-fond img { animation: none; }
 }
+
+/* planche d'icônes SVG (<symbol>) : hors du flux, sans attribut style (Content-Security-Policy) */
+.sprite { position: absolute; }

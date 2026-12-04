@@ -21,6 +21,11 @@
   --conteneur: 1180px;
   --banniere: 76px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  /* fenêtre du compte (compte.css) aux couleurs de ces pages */
+  --cpt-police-titre: var(--display);
+  --cpt-taille-titre: 2rem;
+  --cpt-poids-titre: 600;
+  --cpt-fond: rgba(18, 24, 41, .97);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -46,6 +51,7 @@ p { margin: 0; }
 }
 .evitement:focus { top: 1rem; }
 :focus-visible { outline: 3px solid var(--or-clair); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- bannière (toutes les pages) ---------- */
 .banniere {
@@ -64,7 +70,7 @@ p { margin: 0; }
 .marque svg { width: 36px; height: 36px; flex: none; }
 .liens { display: flex; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
 .liens a {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem; border-radius: 999px;
   font-size: .95rem; font-weight: 500; text-decoration: none; color: var(--ivoire); white-space: nowrap;
   transition: background-color .2s var(--ease), color .2s var(--ease);
 }
@@ -73,6 +79,7 @@ p { margin: 0; }
 .liens .principal { background: var(--or); color: var(--sur-or); font-weight: 600; margin-left: .5rem; }
 .liens .principal:hover { background: var(--or-clair); }
 .liens .principal[aria-current="page"] { color: var(--sur-or); }
+.liens svg { width: 18px; height: 18px; flex: none; }
 
 /* ---------- page de visite (en photos) ---------- */
 .fil { font-size: .95rem; color: var(--muted); margin-bottom: 1rem; }
@@ -172,6 +179,53 @@ p { margin: 0; }
 .sciences { --c: var(--sciences); }
 .technos { --c: var(--technos); }
 
+/* ---------- ce que le compte ajoute à la visite (visite-compte.js) ---------- */
+.btn-petit { min-height: 44px; padding: 0 1.1rem; font-size: .95rem; }
+.favori {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: -.55rem -.5rem -.55rem auto;
+  padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer;
+  transition: color .2s var(--ease), background-color .2s var(--ease);
+}
+.favori svg { width: 22px; height: 22px; fill: none; }
+.favori:hover { color: var(--or-clair); background: rgba(243, 237, 225, .08); }
+.favori[aria-pressed="true"] { color: var(--or); }
+.favori[aria-pressed="true"] svg { fill: currentColor; }
+.vue-texte li, .mode-texte li { align-items: center; }
+
+.progression { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ligne); }
+.progression p { font-size: 1rem; color: var(--muted); }
+.progression strong { color: var(--ivoire); font-size: 1.25rem; }
+.progression .petit { margin-top: .4rem; font-size: .9rem; }
+.progression progress {
+  display: block; width: 100%; height: 8px; margin-top: .6rem; border: 0; border-radius: 999px;
+  background: var(--surface-2); overflow: hidden; accent-color: var(--or); -webkit-appearance: none; appearance: none;
+}
+.progression progress::-webkit-progress-bar { background: var(--surface-2); }
+.progression progress::-webkit-progress-value { background: var(--or); border-radius: 999px; }
+.progression progress::-moz-progress-bar { background: var(--or); border-radius: 999px; }
+.progression-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.progression-actions .btn { flex: 1 1 auto; }
+.sommaire a.faite::after { content: "✓"; margin-left: auto; color: var(--or-clair); font-weight: 600; }
+
+.fin-visite, .reprise {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: 1.25rem; padding: 1rem 1.25rem; border: 1px solid var(--ligne); border-left: 3px solid var(--or); border-radius: var(--rayon);
+  background: var(--surface);
+}
+.fin-visite[hidden] { display: none; }
+.fin-visite p, .reprise p { flex: 1 1 18rem; color: var(--muted); }
+.fin-visite b, .reprise b { color: var(--ivoire); }
+
+.ecouter {
+  display: none; align-items: center; gap: .5rem; min-height: 44px; margin-top: 1rem; padding: 0 1rem;
+  border: 1.5px solid rgba(243, 237, 225, .55); border-radius: 999px; background: none; color: var(--ivoire);
+  font: 600 .95rem/1 var(--texte); cursor: pointer;
+}
+.ecouter:hover { background: rgba(243, 237, 225, .1); }
+.ecouter svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mode-texte .ecouter { margin: 0 0 .75rem; }
+html.a11y-voix .ecouter { display: inline-flex; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
   .visionneuse { grid-template-columns: 1fr; }
@@ -185,6 +239,8 @@ p { margin: 0; }
   .marque svg { width: 32px; height: 32px; }
   .marque .long { display: none; }
   .liens a { padding: 0 .75rem; font-size: .9rem; }
+  .liens .lib { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .liens a { min-width: 44px; justify-content: center; }
   .liens .principal { margin-left: .25rem; }
   .commandes .btn { min-width: 0; padding: 0 1.1rem; }
   .commandes .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -196,4 +252,39 @@ p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* planche d'icônes SVG (<symbol>) : hors du flux, sans attribut style (Content-Security-Policy) */
+.sprite { position: absolute; }
+
+/* ---------- pied de page : liens légaux sur toutes les pages (RGPD, LCEN) ---------- */
+.pied-liens { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+.pied-liens a { display: inline-block; padding-block: .3rem; }
+
+/* ---------- pages légales : mentions légales, politique de confidentialité ---------- */
+.legal { max-width: 52rem; padding-bottom: 4rem; }
+.legal .resume { margin-top: 1.5rem; padding: 1.25rem 1.5rem; border: 1px solid var(--ligne); border-left: 3px solid var(--or); border-radius: var(--rayon); background: var(--surface); }
+.legal .resume ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.legal h2 { margin-top: 2.75rem; font-size: 2rem; scroll-margin-top: calc(var(--banniere) + 1rem); }
+.legal h3 { margin-top: 1.75rem; font-family: var(--texte); font-size: 1.1rem; font-weight: 600; scroll-margin-top: calc(var(--banniere) + 1rem); }
+.legal p, .legal ul, .legal dl, .legal .tableau { margin-top: .85rem; }
+.legal ul { padding-left: 1.3rem; }
+.legal li + li { margin-top: .35rem; }
+.legal a { color: var(--or-clair); text-underline-offset: 3px; }
+.legal code { font-size: .92em; padding: .05rem .35rem; border-radius: 6px; background: var(--surface-2); }
+.legal .fiche { display: grid; grid-template-columns: minmax(9rem, 12rem) 1fr; gap: .5rem 1.25rem; margin-top: 1rem; padding: 1.1rem 1.25rem; border: 1px solid var(--ligne); border-radius: var(--rayon); background: var(--surface); }
+.legal .fiche dt { font-weight: 600; color: var(--muted); font-size: .95rem; }
+.legal .fiche dd { margin: 0; }
+.legal .tableau { overflow-x: auto; border: 1px solid var(--ligne); border-radius: var(--rayon); }
+.legal table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.legal caption { padding: .8rem 1rem; text-align: left; font-weight: 600; color: var(--muted); }
+.legal th, .legal td { padding: .7rem 1rem; text-align: left; vertical-align: top; border-top: 1px solid var(--ligne); }
+.legal thead th { background: var(--surface-2); font-size: .9rem; letter-spacing: .02em; }
+.legal .a-completer { padding: .05rem .35rem; border-radius: 6px; background: #5a2a14; color: #ffd9c2; font-weight: 600; }
+.legal .ici { margin-top: 1rem; padding: 1.1rem 1.25rem; border: 1px dashed var(--ligne); border-radius: var(--rayon); }
+.legal .ici ul { margin-top: .5rem; }
+.legal .maj { margin-top: 3rem; color: var(--muted); font-size: .95rem; }
+@media (max-width: 640px) {
+  .legal .fiche { grid-template-columns: 1fr; gap: .2rem; }
+  .legal .fiche dd + dt { margin-top: .6rem; }
 }

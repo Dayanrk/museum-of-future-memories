@@ -590,6 +590,13 @@ if ETAGES_SCRIPT and os.path.exists(ETAGES_SCRIPT):
     exec(compile(open(ETAGES_SCRIPT, encoding="utf-8").read(), ETAGES_SCRIPT, "exec"),
          {"__name__": "__etages__", "__file__": ETAGES_SCRIPT, "ETAGES_LOG": log.setdefault("etages", {})})
 
+# ---------- les 100 faits numérotés dans l'ordre de la visite (pastilles FAIT 1 … 100 + parcours au sol)
+FAITS_SCRIPT = globals().get("FAITS_SCRIPT") or (
+    os.path.join(os.path.dirname(bpy.data.filepath), "blender", "faits.py") if bpy.data.filepath else None)
+if FAITS_SCRIPT and os.path.exists(FAITS_SCRIPT):
+    exec(compile(open(FAITS_SCRIPT, encoding="utf-8").read(), FAITS_SCRIPT, "exec"),
+         {"__name__": "__faits__", "__file__": FAITS_SCRIPT, "inventaire": inventaire})
+
 # ---------- inventaire
 inv_path = None
 if bpy.data.filepath:

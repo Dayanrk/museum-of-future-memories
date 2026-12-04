@@ -23,12 +23,12 @@ Classées de la plus rentable à la moins rentable pour un serveur MCP. Aucune n
 - **Effort :** moyen (100 textes courts à écrire et relire).
 - **Effet sur le site existant :** le réglage « texte plus facile à lire » peut aussi afficher ce texte simplifié dans la vitrine.
 
-## 4. Des comptes côté serveur
-- **Constat :** les comptes, la progression, les favoris et le billet souvenir sont stockés dans le navigateur (`site/compte.js`, l. 7–10 : « le site n'a pas de serveur »). Ils ne suivent pas le visiteur d'un appareil à l'autre, et aucun agent ne peut y accéder.
-- **Amélioration :** brancher `window.Musee` sur un backend (Supabase a déjà été envisagé ; seul `compte.js` change, comme prévu par sa conception).
-- **Ce que ça débloque :** des outils personnels — voir sa progression, reprendre sa visite, lister ou ajouter des favoris, obtenir son billet souvenir. En contrepartie, le serveur MCP devra gérer l'autorisation OAuth 2.1 (critères 35–37), l'isolation entre visiteurs (19), l'idempotence des écritures (42) et le RGPD (26).
-- **Effort :** gros (backend, migration des comptes locaux, autorisation du serveur MCP).
-- **Effet sur le site existant :** comptes multi-appareils ; il faut prévoir la reprise des comptes déjà créés en local.
+## 4. Des comptes côté serveur — backend réalisé, accès MCP à concevoir
+- **Constat (mis à jour le 4 décembre 2026) :** le serveur du musée (`serveur/`) existe maintenant. Il gère les comptes, les réglages, la progression, les favoris et le billet souvenir, en SQLite, avec des sessions par cookie. La suggestion d'origine est donc réalisée côté site.
+- **Ce qui reste pour le MCP :** donner à un agent l'accès aux données d'**un** visiteur, et à elles seulement. Le cookie de session du site ne convient pas : un serveur MCP HTTP protégé doit être une ressource OAuth 2.1 (critères 35 à 37) et ne doit jamais relayer le jeton reçu (critère 36). Il faut aussi isoler strictement les visiteurs entre eux (critère 19) et rendre les écritures rejouables (critère 42).
+- **Ce que ça débloquerait :** des outils personnels : voir sa progression, reprendre sa visite, lister ou ajouter des favoris, obtenir son billet souvenir.
+- **Effort :** gros. Il faut un serveur d'autorisation OAuth (ou un fournisseur externe), des scopes en lecture et en écriture, des outils séparés par niveau de risque et de nouveaux tests de sécurité. Le catalogue d'outils devra repasser par l'étape 2 et être validé.
+- **Effet sur le site existant :** aucun, si l'autorisation est ajoutée à côté de la session par cookie.
 
 ## 5. Les réglages d'accessibilité dans un fichier de données
 - **Constat :** le questionnaire de besoins et les réglages d'accessibilité sont écrits en dur dans le code de `site/compte.js` (l. 25–50), pas dans un fichier de données.

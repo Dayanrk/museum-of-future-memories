@@ -44,7 +44,7 @@ Exemple de configuration pour un hôte en stdio, avec des chemins absolus :
         "--allow-fs-read=/CHEMIN/museum-of-future-memories/site/contenu/faits.json",
         "/CHEMIN/museum-of-future-memories/mcp/src/stdio.ts"
       ],
-      "env": { "MUSEE_URL_SITE": "http://127.0.0.1:5173/" }
+      "env": { "MUSEE_URL_SITE": "http://127.0.0.1:5200/" }
     }
   }
 }
@@ -55,7 +55,7 @@ Exemple de configuration pour un hôte en stdio, avec des chemins absolus :
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `MUSEE_FAITS` | `../site/contenu/faits.json` (relatif à `mcp/src/`) | Catalogue à lire. |
-| `MUSEE_URL_SITE` | `http://127.0.0.1:5173/` | Base des liens `index.html#fait-N` et des images. |
+| `MUSEE_URL_SITE` | `http://127.0.0.1:5200/` | Base des liens `index.html#fait-N` et des images. Port 5173 à l'origine ; 5200 depuis que le serveur du musée (`serveur/`) sert le site. |
 | `MUSEE_APPELS_PAR_MINUTE`, `MUSEE_RAFALE` | 120, 40 | Limite de débit (par processus en stdio, par adresse en HTTP). |
 | `MUSEE_MCP_HOTE`, `MUSEE_MCP_PORT` | `127.0.0.1`, `8787` | Adresse d'écoute en HTTP. |
 | `MUSEE_MCP_HOTES_AUTORISES` | vide = noms locaux | Noms d'hôte acceptés dans `Host`. **Obligatoire** pour écouter ailleurs qu'en local : sinon le serveur refuse de démarrer. |

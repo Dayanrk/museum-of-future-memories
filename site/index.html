@@ -6,86 +6,164 @@
   <title>Musée des Souvenirs du Futur — 2006–2046</title>
   <meta name="description" content="Un musée numérique gratuit : quarante ans de réussites humaines, de 2006 à 2046, dans un palais à la française.">
   <meta name="theme-color" content="#0b0f1a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+  <!-- RGPD, privacy by design : le navigateur ne contacte aucun autre domaine que le nôtre (voir docs/rgpd/) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="same-origin">
+  <link rel="stylesheet" href="assets/polices/polices.css">
   <link rel="preload" as="image" href="assets/facade-1920.webp" imagesrcset="assets/facade-1280.webp 1280w, assets/facade-1920.webp 1920w, assets/facade-2560.webp 2560w" imagesizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
-  <link rel="stylesheet" href="accueil.css">
-  <script src="accueil.js" defer></script>
+  <link rel="stylesheet" href="accueil.css?v=8">
+  <link rel="stylesheet" href="compte.css">
+  <link rel="stylesheet" href="vitrine.css?v=15">
+  <script src="compte.js?v=3"></script>
+  <script src="accueil.js?v=8" defer></script>
+  <script src="vitrine.js?v=11" defer></script>
+  <script src="vitrine-compte.js?v=1" defer></script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
     <symbol id="i-fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-    <symbol id="i-croix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
   </svg>
 
-  <a class="evitement" href="visite.html">Entrer dans le musée</a>
+  <a class="evitement" href="visite.html" data-entrer>Entrer dans le musée</a>
 
   <header class="haut">
     <h1>Musée des Souvenirs du Futur</h1>
-    <span class="centre" aria-hidden="true"></span>
-    <p class="droite"><a href="visite.html" data-ouvrir-visite aria-haspopup="dialog">Entrée libre
-      <svg aria-hidden="true"><use href="#i-fleche"/></svg></a></p>
+    <!-- où l'on se trouve (vide devant la façade) : annoncé aux lecteurs d'écran à chaque changement de lieu -->
+    <p class="centre" data-lieu aria-live="polite"></p>
+    <!-- à droite, tous les liens ensemble : compte facultatif (compte.js), puis entrer / ressortir -->
+    <div class="actions-haut">
+    <p class="comptes">
+      <a href="visite.html#mode-texte" data-cpt="reglages" aria-haspopup="dialog">Accessibilité</a>
+      <a href="compte.html" data-cpt="compte" aria-haspopup="dialog"><span data-cpt-libelle>Se connecter</span></a>
+    </p>
+    <p class="droite">
+      <a href="visite.html" data-cpt="entree" data-vue="facade">Entrée libre
+        <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+      <a href="./" class="retour" data-sortir data-vue="hall" hidden>
+        <svg aria-hidden="true"><use href="#i-fleche"/></svg>Ressortir</a>
+    </p>
+    </div>
   </header>
 
-  <main class="facade">
-    <!-- la « scène » a exactement la taille de l'image affichée : la porte reste sous le bouton quel que soit l'écran -->
+  <!-- une seule page : on passe d'un lieu à l'autre par des transitions vidéo, sans changer de page -->
+  <main class="ecran" data-scene="facade">
+    <!-- la « scène » a exactement la taille de l'image affichée : la porte reste sous le bouton quel que soit l'écran.
+         Les plans sont empilés : façade, hall, puis les vidéos de transition (même cadrage 16:9). -->
     <div class="scene">
-      <picture>
+      <picture class="plan plan-facade">
         <source type="image/webp" srcset="assets/facade-1280.webp 1280w, assets/facade-1920.webp 1920w, assets/facade-2560.webp 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
         <img src="assets/facade-1920.jpg" srcset="assets/facade-1280.jpg 1280w, assets/facade-1920.jpg 1920w, assets/facade-2560.jpg 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh"
              width="2560" height="1440" fetchpriority="high" alt="">
       </picture>
+      <picture class="plan plan-hall">
+        <source type="image/webp" srcset="assets/entree/hall-1280.webp 1280w, assets/entree/hall-1920.webp 1920w, assets/entree/hall-2560.webp 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
+        <img src="assets/entree/hall-1920.jpg" srcset="assets/entree/hall-1280.jpg 1280w, assets/entree/hall-1920.jpg 1920w, assets/entree/hall-2560.jpg 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh"
+             width="2560" height="1440" alt="">
+      </picture>
+      <!-- transitions : façade → hall, et le même trajet à l'envers pour ressortir -->
+      <video class="plan plan-video" data-transition="hall" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"
+             data-src-720="assets/entree/facade-vers-hall-720.mp4?v=3" data-src-1080="assets/entree/facade-vers-hall-1080.mp4?v=3"></video>
+      <video class="plan plan-video" data-transition="facade" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"
+             data-src-720="assets/entree/hall-vers-facade-720.mp4?v=3" data-src-1080="assets/entree/hall-vers-facade-1080.mp4?v=3"></video>
 
-      <!-- la porte du musée : un clic propose la visite (sans JavaScript, le lien mène directement à la visite) -->
-      <a class="porte" href="visite.html" data-ouvrir-visite aria-haspopup="dialog">
+      <!-- la porte du musée : sans compte, un clic propose de se connecter ou d'entrer librement (compte.js) ;
+           connecté, on entre directement dans le hall. Sans JavaScript, le lien mène à la page de visite. -->
+      <a class="porte" href="visite.html" data-cpt="entree">
         <span class="porte-texte">Visiter le musée <svg aria-hidden="true"><use href="#i-fleche"/></svg></span>
       </a>
     </div>
-    <p class="sr-only">Le musée vu de face, un peu en hauteur, au crépuscule : un palais classique à la française en pierre claire, avec un dôme et une horloge au-dessus de l'entrée, des fenêtres éclairées, des parterres bordés d'ifs taillés et des bosquets de chaque côté.</p>
+
+    <!-- dans le hall, juste en arrivant : une courte introduction et quelques faits choisis par étage (pas tous).
+         Chaque fait s'ouvre directement dans la vitrine (vitrine.js, data-v-ouvrir). -->
+    <section class="intro" data-vue="hall" hidden aria-labelledby="intro-titre">
+      <div class="intro-tete">
+        <hgroup>
+          <p class="intro-sur">Introduction</p>
+          <h2 id="intro-titre">Quarante ans de réussites humaines</h2>
+        </hgroup>
+        <p class="intro-texte">De 2006 à 2046, cent faits racontent ce que l'humanité a su accomplir pour la planète, la santé, les sciences et les technologies. En voici quelques-uns. Au 2<sup>e</sup> étage, ils sont imaginés : ce sont nos souvenirs du futur.</p>
+      </div>
+      <div class="intro-etages">
+        <div class="intro-etage">
+          <h3><span>Rez-de-chaussée</span> <span class="intro-dates">2006–2016</span></h3>
+          <ul>
+            <li><button type="button" data-v-ouvrir="1">La première éolienne flottante <span>2009</span></button></li>
+            <li><button type="button" data-v-ouvrir="8">La peste bovine éradiquée <span>2011</span></button></li>
+            <li><button type="button" data-v-ouvrir="20">Le smartphone tactile <span>2007</span></button></li>
+          </ul>
+        </div>
+        <div class="intro-etage">
+          <h3><span>1<sup>er</sup> étage</span> <span class="intro-dates">2016–2026</span></h3>
+          <ul>
+            <li><button type="button" data-v-ouvrir="36">Les vaccins à ARN messager <span>2020</span></button></li>
+            <li><button type="button" data-v-ouvrir="46">La première image d'un trou noir <span>2019</span></button></li>
+            <li><button type="button" data-v-ouvrir="55">Les IA conversationnelles <span>2022</span></button></li>
+          </ul>
+        </div>
+        <div class="intro-etage">
+          <h3><span>2<sup>e</sup> étage</span> <span class="intro-dates">2026–2046, imaginés</span></h3>
+          <ul>
+            <li><button type="button" data-v-ouvrir="68">La première centrale à fusion sur le réseau <span>2038</span></button></li>
+            <li><button type="button" data-v-ouvrir="96">Le paludisme éradiqué <span>2042</span></button></li>
+            <li><button type="button" data-v-ouvrir="87">Les premiers humains sur Mars <span>2043</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- dans le hall : la visite commence par le fait 1, présenté comme un trophée (vitrine ci-dessous) -->
+    <button class="commencer" type="button" data-vue="hall" data-v-ouvrir="1" hidden>Commencer la visite <svg aria-hidden="true"><use href="#i-fleche"/></svg></button>
+
+    <button class="passer" type="button" data-passer hidden>Passer <svg aria-hidden="true"><use href="#i-fleche"/></svg></button>
+
+    <p class="sr-only" data-description="facade">Le musée vu de face, un peu en hauteur, au crépuscule : un palais classique à la française en pierre claire, avec un dôme et une horloge au-dessus de l'entrée, des fenêtres éclairées, des parterres bordés d'ifs taillés et des bosquets de chaque côté.</p>
+    <p class="sr-only" data-description="hall" hidden>Le hall d'accueil, vu depuis la porte : un grand vestibule en pierre claire à pilastres, un sol en damier de marbre crème et gris, un plafond à caissons rehaussé d'or et deux lustres de cristal allumés. Au fond, par une large ouverture, l'escalier d'honneur et sa rampe en fer forgé doré.</p>
   </main>
 
-  <!-- la proposition à l'entrée : créer un compte ou visiter directement -->
-  <dialog class="entree" id="entree" aria-labelledby="entree-titre-question">
-    <div class="panneau">
-      <button class="fermer" type="button" data-fermer aria-label="Fermer">
-        <svg aria-hidden="true"><use href="#i-croix"/></svg>
-      </button>
-
-      <div class="etape" data-etape="question">
-        <p class="surtitre">Entrée libre</p>
-        <h2 id="entree-titre-question">Bienvenue au musée</h2>
-        <p>Souhaitez-vous créer un compte pour être informé des nouveautés du futur ?</p>
-        <div class="actions">
-          <button class="btn btn-plein" type="button" data-aller="compte">Créer un compte</button>
-          <a class="btn btn-ligne" href="visite.html">Visiter sans compte <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
-        </div>
-      </div>
-
-      <div class="etape" data-etape="compte" hidden>
-        <p class="surtitre">Créer un compte</p>
-        <h2 id="entree-titre-compte">Restez informé</h2>
-        <p>Recevez un message quand de nouvelles réussites du futur entrent au musée.</p>
-        <form class="formulaire" novalidate>
-          <label for="entree-email">Adresse e-mail</label>
-          <input id="entree-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="entree-email-erreur">
-          <p class="erreur" id="entree-email-erreur" aria-live="polite"></p>
-          <div class="actions">
-            <button class="btn btn-plein" type="submit">Créer mon compte</button>
-            <button class="btn btn-ligne" type="button" data-aller="question">Retour</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="etape" data-etape="merci" hidden>
-        <p class="surtitre">Votre compte</p>
-        <h2 id="entree-titre-merci" data-merci-titre>C'est noté !</h2>
-        <p data-merci-texte></p>
-        <div class="actions">
-          <a class="btn btn-plein" href="visite.html">Commencer la visite <svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
-        </div>
-      </div>
+  <!-- les faits, présentés comme des trophées : une seule image (le socle vide sous un projecteur),
+       l'hologramme de l'année et la présentation sont en HTML/CSS (vitrine.css, vitrine.js) -->
+  <section class="vitrine" data-style="neon" data-texte="blanc" data-vitrine hidden aria-labelledby="vitrine-titre">
+    <div class="vitrine-scene" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="assets/trophees/socle-1280.webp 1280w, assets/trophees/socle-1920.webp 1920w, assets/trophees/socle-2560.webp 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh">
+        <img src="assets/trophees/socle-1920.jpg" srcset="assets/trophees/socle-1280.jpg 1280w, assets/trophees/socle-1920.jpg 1920w, assets/trophees/socle-2560.jpg 2560w" sizes="(min-aspect-ratio: 16/9) 100vw, 177.78vh"
+             width="2560" height="1440" loading="lazy" alt="">
+      </picture>
+      <div class="holo"><span class="holo-annee" data-v-holo></span></div>
+      <!-- l'objet du fait, détouré (fond transparent), posé sur le socle ; sans image, on garde l'hologramme de l'année -->
+      <div class="objet" data-v-objet hidden><img alt="" data-v-objet-img></div>
     </div>
-  </dialog>
+    <div class="vitrine-panneau">
+      <!-- le cartel : comme l'étiquette imprimée à côté d'un objet de musée -->
+      <article class="cartel">
+        <p class="cartel-tete"><span data-v-numero></span><span data-v-salle></span></p>
+        <h2 id="vitrine-titre" tabindex="-1" data-v-titre></h2>
+        <p class="cartel-lieu" data-v-lieu></p>
+        <p class="cartel-mention" data-v-mention hidden>Souvenir du futur — fait imaginé</p>
+        <p class="cartel-texte" data-v-resume></p>
+        <p class="cartel-pied"><span data-v-inventaire></span><span data-v-periode></span></p>
+      </article>
+      <!-- garder ce fait dans « Mon espace » (vitrine-compte.js) ; sans compte, propose d'en créer un -->
+      <button class="v-favori" type="button" data-v-favori aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.9-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.9z"/></svg>
+        <span data-v-favori-texte>Garder en favori</span>
+      </button>
+      <div class="v-actions">
+        <button class="v-bouton v-precedent" type="button" data-v-pas="-1"><svg aria-hidden="true"><use href="#i-fleche"/></svg>Fait précédent</button>
+        <button class="v-bouton v-bouton-plein" type="button" data-v-pas="1">Fait suivant <svg aria-hidden="true"><use href="#i-fleche"/></svg></button>
+      </div>
+      <p class="v-suite" data-v-suite hidden>La suite de la visite arrive bientôt.</p>
+      <button class="v-retour" type="button" data-v-retour>Retour au hall</button>
+    </div>
+  </section>
+
+  <!-- liens légaux, sur toutes les pages (RGPD, LCEN) : discrets, en bas de l'écran, sur toutes les vues -->
+  <footer class="pied-accueil">
+    <ul>
+      <li><a href="mentions-legales.html">Mentions légales</a></li>
+      <li><a href="confidentialite.html">Confidentialité</a></li>
+      <li><a href="confidentialite.html#cookies">Cookies et stockage</a></li>
+    </ul>
+  </footer>
 </body>
 </html>

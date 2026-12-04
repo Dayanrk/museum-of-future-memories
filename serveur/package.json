@@ -1,0 +1,20 @@
+{
+  "name": "musee-souvenirs-futur-serveur",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Serveur du Musée des Souvenirs du Futur : sert le site et l'API des comptes visiteurs (réglages, progression, favoris).",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "start": "node src/principal.ts",
+    "dev": "node --watch src/principal.ts",
+    "test": "node --test --test-reporter=spec tests/*.test.ts",
+    "verifier-types": "tsc -p ."
+  }
+}

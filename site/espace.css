@@ -1,0 +1,100 @@
+/* « Mon espace » (compte.html) — complète styles.css */
+
+.espace { padding-bottom: 4rem; }
+.espace .visite-titre { padding-bottom: 1.5rem; }
+.espace h1:focus { outline: none; }
+
+.bloc {
+  background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--rayon);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.bloc > * + * { margin-top: .9rem; }
+.bloc h2 { font-size: clamp(1.7rem, 3vw, 2.1rem); }
+.bloc h2:focus { outline: none; }
+.bloc p { color: var(--muted); }
+.aide-bloc { font-size: 1rem; }
+.grille-espace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.grille-espace[hidden], .invite[hidden] { display: none; }
+.bloc.large { grid-column: 1 / -1; }
+
+.atouts { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
+.atouts li::marker { color: var(--or); }
+.atouts b { color: var(--ivoire); }
+.avertissement { padding: .75rem 1rem; border-left: 3px solid var(--or); background: var(--surface-2); }
+.actions-espace { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem !important; }
+.lien-simple { color: var(--ivoire); text-underline-offset: 4px; padding: .5rem; }
+.btn-danger { background: transparent; color: #ffb4a8; box-shadow: inset 0 0 0 1.5px rgba(255, 180, 168, .6); }
+.btn-danger:hover { background: rgba(255, 180, 168, .1); }
+
+/* ma visite */
+.chiffre { color: var(--ivoire) !important; }
+.chiffre { line-height: 1.2 !important; }
+.chiffre strong { font-family: var(--display); font-size: 2.6rem; line-height: 1; margin-right: .2rem; }
+.chiffre + progress { margin-top: 1.1rem !important; }
+.bloc progress {
+  display: block; width: 100%; height: 10px; border: 0; border-radius: 999px; overflow: hidden;
+  background: var(--surface-2); accent-color: var(--or); -webkit-appearance: none; appearance: none;
+}
+.bloc progress::-webkit-progress-bar { background: var(--surface-2); }
+.bloc progress::-webkit-progress-value { background: var(--or); border-radius: 999px; }
+.bloc progress::-moz-progress-bar { background: var(--or); border-radius: 999px; }
+.bloc p b { color: var(--ivoire); }
+
+/* réglages */
+.puces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.puces li { padding: .4rem .85rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--ligne); font-size: .95rem; }
+.puces li b { color: var(--or-clair); font-weight: 600; }
+.puces li.vide { background: none; border-style: dashed; color: var(--muted); }
+
+/* favoris */
+.favoris { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .5rem 1.5rem; }
+.favoris li { display: flex; align-items: center; gap: 1rem; padding: .6rem 0 .6rem .9rem; border-left: 3px solid var(--c, var(--or)); }
+.favoris li b { flex: none; min-width: 3rem; color: var(--or-clair); font-variant-numeric: tabular-nums; }
+.favoris li span { flex: 1; line-height: 1.35; }
+.favoris small { display: block; margin-top: .15rem; font-size: .875rem; color: var(--muted); }
+.favoris .favori { margin: 0; }
+
+/* billet souvenir */
+.billet {
+  display: grid; grid-template-columns: minmax(0, 1fr) 11rem; max-width: 46rem;
+  color: #1d1708; background: linear-gradient(135deg, #f6ecd6, #e9d6ad); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.billet-corps { padding: 1.5rem 1.75rem; }
+.billet-musee { font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #6b5420 !important; }
+.billet-titre { margin-top: .2rem; font-family: var(--display); font-size: 2.2rem; font-weight: 600; line-height: 1.1; color: #1d1708 !important; }
+.billet dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.5rem; margin: 1.1rem 0 0; }
+.billet dt { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6b5420; }
+.billet dd { margin: .1rem 0 0; font-weight: 600; line-height: 1.35; }
+.billet-devise { margin-top: 1.1rem; font-family: var(--display); font-size: 1.2rem; font-style: italic; color: #3d3110 !important; }
+.billet-talon {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 1rem;
+  border-left: 2px dashed rgba(29, 23, 8, .35); background: rgba(212, 175, 106, .35); text-align: center;
+}
+.billet-talon p { color: #3d3110 !important; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.billet-talon .billet-numero { font-family: var(--display); font-size: 1.35rem; letter-spacing: .04em; text-transform: none; color: #1d1708 !important; writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* compte */
+.infos { display: grid; gap: .5rem; margin: 0; }
+.infos div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.infos dt { min-width: 10rem; color: var(--muted); }
+.infos dd { margin: 0; font-weight: 500; word-break: break-all; }
+
+@media (max-width: 900px) {
+  .grille-espace { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .billet { grid-template-columns: 1fr; }
+  .billet dl { grid-template-columns: 1fr; }
+  .billet-talon { flex-direction: row; border-left: 0; border-top: 2px dashed rgba(29, 23, 8, .35); }
+  .billet-talon .billet-numero { writing-mode: horizontal-tb; transform: none; }
+}
+
+/* impression : seulement le billet */
+@media print {
+  body { background: #fff !important; }
+  .banniere, .pied, .evitement, .visite-titre, .grille-espace > :not(#billet), #billet > :not([data-billet]) { display: none !important; }
+  .grille-espace { display: block; }
+  #billet { border: 0; background: none; padding: 0; }
+  .billet { box-shadow: none; border: 1px solid #b89a5a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

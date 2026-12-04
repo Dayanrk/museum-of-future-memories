@@ -4,6 +4,14 @@ Toutes les modifications notables du serveur MCP du musée. Format inspiré de [
 
 Une modification du nom, de la description, du schéma ou des annotations d'un outil est une modification de définition : elle passe par une nouvelle version, une ligne ici et la mise à jour de `tests/catalogue-outils.json`.
 
+## [Non publié]
+
+### Modifié
+- Adresse du site par défaut (`MUSEE_URL_SITE`) : `http://127.0.0.1:5200/`, le serveur du musée (`serveur/`), au lieu de 5173. Aucune définition d'outil ne change.
+
+### Ajouté
+- `tests/clients-reels.ts` : tests de bout en bout avec l'Inspector et Claude Code, en stdio et en HTTP, contre le site servi par `serveur/`.
+
 ## [0.1.0] — 2026-12-04
 
 ### Ajouté

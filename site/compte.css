@@ -1,0 +1,172 @@
+/* Musée des Souvenirs du Futur — fenêtre du compte + réglages d'accessibilité (toutes les pages).
+   L'apparence suit la page grâce à quelques variables --cpt-* (accueil : blanc et angles droits ;
+   visite et espace : or et boutons arrondis). */
+
+.cpt {
+  --a: var(--cpt-accent, #d4af6a);
+  --sur-a: var(--cpt-sur-accent, #1a1408);
+  --r: var(--cpt-rayon, 999px);
+  --fond: var(--cpt-fond, rgba(12, 16, 28, .94));
+  --trait: rgba(255, 255, 255, .22);
+  --doux: rgba(255, 255, 255, .8);
+  --err: #ffb4a8;
+  width: min(94vw, 500px); max-width: none; max-height: calc(100dvh - 2rem);
+  margin: auto; padding: 0; overflow: auto;
+  border: 1px solid var(--trait); border-radius: var(--cpt-rayon-panneau, 16px);
+  background: var(--fond); color: #fff;
+  font: 400 1rem/1.5 var(--cpt-police, "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+.cpt::backdrop { background: rgba(5, 8, 16, .55); }
+.cpt[open] { animation: cpt-apparition .22s ease-out; }
+@keyframes cpt-apparition { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+.cpt-panneau { position: relative; padding: 2.1rem 2rem 2rem; }
+.cpt-panneau section > * + * { margin-top: .85rem; }
+.cpt-fermer {
+  position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--doux); cursor: pointer;
+}
+.cpt-fermer:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.cpt-fermer svg, .cpt svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.cpt-surtitre { margin: 0; font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--doux); }
+.cpt h2 {
+  margin: .4rem 0 0; padding-right: 2rem;
+  font-family: var(--cpt-police-titre, inherit); font-size: var(--cpt-taille-titre, 1.6rem); font-weight: var(--cpt-poids-titre, 500);
+  line-height: 1.2; letter-spacing: -.01em; color: #fff;
+}
+.cpt h2:focus { outline: none; }
+.cpt p { margin: 0; color: var(--doux); line-height: 1.55; }
+.cpt-message { padding: .75rem .9rem; border-left: 3px solid var(--a); background: rgba(255, 255, 255, .06); color: #fff !important; }
+.cpt-atouts { margin: 0; padding-left: 1.2rem; color: #fff; }
+.cpt-atouts li { margin-top: .3rem; }
+.cpt-atouts li::marker { color: var(--a); }
+.cpt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- boutons ---------- */
+.cpt-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem !important; }
+.cpt-btn {
+  flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 48px; padding: 0 1.25rem; border: 1px solid; border-radius: var(--r); cursor: pointer;
+  font-family: inherit; font-size: var(--cpt-taille-btn, .95rem); font-weight: 600; line-height: 1.1; letter-spacing: var(--cpt-espace-btn, .01em); text-transform: var(--cpt-casse-btn, none);
+  text-decoration: none; touch-action: manipulation;
+  transition: background-color .2s ease-out, border-color .2s ease-out, transform .1s ease-out;
+}
+.cpt-btn:active { transform: scale(.98); }
+.cpt-btn[disabled] { opacity: .6; cursor: progress; }
+.cpt-plein { background: var(--a); border-color: var(--a); color: var(--sur-a); }
+.cpt-plein:hover { filter: brightness(1.08); }
+.cpt-ligne { background: transparent; border-color: rgba(255, 255, 255, .5); color: #fff; }
+.cpt-ligne:hover { border-color: #fff; background: rgba(255, 255, 255, .07); }
+.cpt-lien {
+  display: inline; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: #fff; text-decoration: underline; text-underline-offset: 3px;
+}
+.cpt-lien:hover { color: var(--a); }
+.cpt-bascule { margin-top: 1.25rem !important; font-size: .95rem; }
+.cpt-sans-compte {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; margin-top: .5rem !important;
+  color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: 4px;
+}
+.cpt-sans-compte:hover { color: var(--a); }
+
+/* ---------- formulaires ---------- */
+.cpt-form { margin-top: 1.25rem !important; }
+.cpt-champ + .cpt-champ { margin-top: 1rem; }
+.cpt-champ label { display: block; margin-bottom: .4rem; font-size: .95rem; font-weight: 500; color: #fff; }
+.cpt-facultatif, .cpt-aide { font-weight: 400; color: var(--doux); }
+.cpt-aide { margin-top: .35rem !important; font-size: .875rem; }
+/* information RGPD « première couche », à côté du formulaire : lisible, sans crier */
+.cpt-mention { margin-top: 1rem !important; font-size: .875rem; line-height: 1.5; color: var(--doux); }
+.cpt-mention a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.cpt-mention a:hover { color: var(--a); }
+.cpt-champ input {
+  display: block; width: 100%; min-height: 48px; padding: 0 .95rem;
+  border: 1px solid rgba(255, 255, 255, .35); border-radius: var(--cpt-rayon-champ, 10px); background: rgba(255, 255, 255, .06);
+  color: #fff; font-family: inherit; font-size: 1rem; line-height: 1.2;
+}
+.cpt-champ input:hover { border-color: rgba(255, 255, 255, .55); }
+.cpt-champ input:focus { border-color: #fff; background: rgba(255, 255, 255, .1); }
+.cpt-champ input[aria-invalid="true"] { border-color: var(--err); }
+.cpt-mdp { position: relative; }
+.cpt-mdp input { padding-right: 6.5rem; }
+.cpt-voir {
+  position: absolute; right: 4px; top: 4px; bottom: 4px; min-width: 5.5rem; padding: 0 .8rem;
+  border: 0; border-radius: calc(var(--cpt-rayon-champ, 10px) - 3px); background: rgba(255, 255, 255, .1); color: #fff;
+  font-family: inherit; font-size: .875rem; font-weight: 500; line-height: 1; cursor: pointer;
+}
+.cpt-voir:hover { background: rgba(255, 255, 255, .18); }
+.cpt-erreur { margin-top: .4rem !important; color: var(--err) !important; font-size: .9rem; }
+.cpt-erreur:empty { margin: 0 !important; }
+
+/* options à cocher (questionnaire et réglages) */
+.cpt fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cpt-liste { display: grid; gap: .5rem; margin-top: 1rem !important; }
+.cpt-option {
+  display: flex; align-items: flex-start; gap: .85rem; padding: .8rem .9rem; cursor: pointer;
+  border: 1px solid var(--trait); border-radius: var(--cpt-rayon-champ, 10px); background: rgba(255, 255, 255, .03);
+  transition: border-color .2s ease-out, background-color .2s ease-out;
+}
+.cpt-option:hover { border-color: rgba(255, 255, 255, .45); }
+.cpt-option:has(input:checked) { border-color: var(--a); background: rgba(255, 255, 255, .08); }
+.cpt-option input { flex: none; width: 1.3rem; height: 1.3rem; margin: .1rem 0 0; accent-color: var(--a); cursor: pointer; }
+.cpt-option b { display: block; font-weight: 600; color: #fff; }
+.cpt-option small { display: block; margin-top: .15rem; font-size: .875rem; line-height: 1.45; color: var(--doux); }
+.cpt-groupe legend { margin-bottom: .5rem; font-size: .95rem; font-weight: 600; color: #fff; }
+.cpt-segments { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--trait); border-radius: var(--cpt-rayon-champ, 10px); overflow: hidden; }
+.cpt-segments label { position: relative; cursor: pointer; }
+.cpt-segments label + label { border-left: 1px solid var(--trait); }
+.cpt-segments input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.cpt-segments span { display: grid; place-items: center; min-height: 48px; padding: 0 .5rem; font-weight: 500; text-align: center; }
+.cpt-segments label:nth-child(2) span { font-size: 1.1rem; }
+.cpt-segments label:nth-child(3) span { font-size: 1.25rem; }
+.cpt-segments input:checked + span { background: var(--a); color: var(--sur-a); }
+.cpt-segments input:focus-visible + span { outline: 3px solid #fff; outline-offset: -5px; }
+.cpt-note { font-size: .95rem; }
+
+@media (max-width: 560px) {
+  .cpt-panneau { padding: 1.9rem 1.25rem 1.5rem; }
+  .cpt h2 { font-size: 1.4rem; }
+}
+
+/* ======================================================================
+   Réglages d'accessibilité : classes posées sur <html> par compte.js
+   ====================================================================== */
+
+/* taille du texte (toutes les tailles du site sont en rem) */
+html.a11y-texte-grand { font-size: 118.75%; }
+html.a11y-texte-tres-grand { font-size: 137.5%; }
+
+/* aucune animation (mal des transports, vertiges, épilepsie) */
+html.a11y-calme *, html.a11y-calme *::before, html.a11y-calme *::after, html.a11y-calme ::backdrop {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
+/* texte plus facile à lire */
+html.a11y-lisible body, html.a11y-lisible h1, html.a11y-lisible h2, html.a11y-lisible h3,
+html.a11y-lisible button, html.a11y-lisible input, html.a11y-lisible .marque, html.a11y-lisible .cpt {
+  font-family: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif !important;
+}
+html.a11y-lisible body { letter-spacing: .02em; word-spacing: .12em; }
+html.a11y-lisible p, html.a11y-lisible li { line-height: 1.8 !important; }
+html.a11y-lisible h1, html.a11y-lisible h2, html.a11y-lisible h3 { letter-spacing: 0 !important; font-weight: 700 !important; }
+
+/* repère de position très visible */
+html.a11y-focus :focus-visible, html.a11y-focus .porte:focus-visible .porte-texte {
+  outline: 4px solid #ffd400 !important; outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px #000 !important;
+}
+
+/* contraste renforcé */
+html.a11y-contraste {
+  --muted: #ffffff; --ivoire: #ffffff; --ligne: rgba(255, 255, 255, .6);
+  --surface: #000; --surface-2: #111; --nuit: #000;
+  --texte-doux: #ffffff; --ligne-forte: #ffffff;
+}
+html.a11y-contraste body { background: #000; }
+html.a11y-contraste .banniere, html.a11y-contraste .haut { background: #000; }
+html.a11y-contraste .cpt { --fond: #000; --doux: #fff; --trait: rgba(255, 255, 255, .7); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.a11y-contraste .porte-texte { background: #000 !important; border-color: #fff !important; }
+html.a11y-contraste a { text-decoration-thickness: 2px; }
