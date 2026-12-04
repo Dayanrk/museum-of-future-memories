@@ -1,0 +1,48 @@
+# Serveur MCP du musée : types, tests, audit des dépendances et suite de conformité officielle.
+# Actions épinglées par empreinte de commit (critère 25).
+name: Serveur MCP
+
+on:
+  push:
+    paths: ["mcp/**", "site/contenu/faits.json", ".github/workflows/mcp.yml"]
+  pull_request:
+    paths: ["mcp/**", "site/contenu/faits.json", ".github/workflows/mcp.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["25", "26"]  # modèle de permissions avec --allow-net : Node ≥ 25
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run verifier-types
+      - run: npm test
+      - run: npm run audit
+      - name: Suite de conformité officielle (révision 2025-11-25, échecs attendus justifiés)
+        run: |
+          PORT_CONFORMITE=8790 node tests/serveur-conformite.ts &
+          sleep 2
+          npx --no-install conformance server --url http://127.0.0.1:8790/mcp --spec-version 2025-11-25 \
+            --expected-failures tests/conformite-echecs-attendus.yml
+      - name: Test de fumée avec l'Inspector officiel
+        run: |
+          npx -y @modelcontextprotocol/inspector@2.17.0 --cli node --permission --allow-fs-read=. \
+            --allow-fs-read=../site/contenu/faits.json src/stdio.ts --method tools/list > liste.json
+          node -e "const l=require('./liste.json').tools.map(t=>t.name).join(','); if(l!=='musee_chercher_faits,musee_lire_faits,musee_proposer_parcours'){console.error(l);process.exit(1)}"
+      - name: Test de charge du transport HTTP (p99 ≤ 250 ms, aucune erreur)
+        run: CHARGE_SANS_REFERENCE=1 bash tests/charge.sh

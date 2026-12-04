@@ -1,0 +1,41 @@
+# Échecs attendus de la suite de conformité officielle (@modelcontextprotocol/conformance 0.1.16,
+# révision 2025-11-25 : la version publiée ne connaît pas encore 2026-07-28).
+#
+# Ces scénarios visent un serveur de référence qui expose des outils, ressources et prompts
+# de démonstration (test_simple_text, test://static-text, test_simple_prompt…) ou des fonctions
+# que ce serveur n'implémente volontairement pas. Aucun ne signale un défaut du protocole :
+# chaque échec est « outil/ressource/prompt introuvable » ou « méthode non trouvée » (-32601).
+# Vérifié le 4 décembre 2026 ; tout scénario qui passerait ici ferait échouer la CI (baseline périmée).
+server:
+  # Outils de démonstration absents (le serveur n'expose que ses 3 outils du musée).
+  - tools-call-simple-text
+  - tools-call-image
+  - tools-call-audio
+  - tools-call-embedded-resource
+  - tools-call-mixed-content
+  - tools-call-error
+  - tools-call-with-progress
+  - tools-call-with-logging
+  # Fonctions dépréciées en 2026-07-28, non utilisées (critère 29) : sampling, logging protocolaire.
+  - tools-call-sampling
+  - logging-set-level
+  # Elicitation : aucun outil n'a besoin de demander quoi que ce soit à l'utilisateur.
+  - tools-call-elicitation
+  - elicitation-sep1034-defaults
+  - elicitation-sep1330-enums
+  # Complétion et abonnements aux ressources non implémentés, donc non déclarés (critère 30).
+  - completion-complete
+  - resources-subscribe
+  - resources-unsubscribe
+  # Ressources et prompts de démonstration absents.
+  - resources-read-text
+  - resources-read-binary
+  - resources-templates-read
+  - prompts-get-simple
+  - prompts-get-with-args
+  - prompts-get-embedded-resource
+  - prompts-get-with-image
+  # Flux SSE multiples d'une session 2025 : le serveur est sans session (révision 2026-07-28,
+  # mode hérité sans état du SDK). Le scénario n'exécute aucun contrôle (0 réussi, 0 échoué,
+  # avertissement « Server did not provide session ID ») et le compte comme échec.
+  - server-sse-multiple-streams

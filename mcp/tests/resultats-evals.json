@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-04T04:36:52.781Z",
+  "modele": "sonnet",
+  "reussies": 10,
+  "total": 10,
+  "appels_moyens": 1.3,
+  "erreurs_outil": 0,
+  "tokens_moyens": 16222,
+  "resultats": [
+    {
+      "id": "E1",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 1,
+      "outils": [
+        "musee_chercher_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 13396,
+      "tours": 2,
+      "duree_s": 5.3,
+      "reponse": "Entre 2010 et 2015 (bornes incluses), le musée expose six réussites dans le thème Santé, toutes réelles et situées au rez-de-chaussée :\n\n| N° | Titre | Année |\n|---|---|---|\n| 5 | [Un vaccin conçu pour l’Afrique](http://127.0.0.1:5173/index.html#fait-5) | 2010 |\n| 8 | [La peste bovine éradiquée](http://127.0.0.1:5173/index.html#fait-8) | 2011 |\n| 9 | [Soigner le VIH empêche de le transmettre](http://127.0.0.1:5173/index.html#fait-9) | 2011 |\n| 4 | [L’hépatite C devient guérissable](http://127.0.0.1:5173/index.html#fait-4) | 2013 |\n| 10 | [L'Inde sans poliomyélite](http://127.0.0.1:5173/index.html#fait-10) | 2014 |\n| 11 | [Un vaccin contre Ebola](http://127.0.0.1:5173/index.html#fait-11) | 2015 |\n\nLes textes des faits réels n'ont pas encore de sources vérifiées : confirmez les dates avant de les citer comme certaines."
+    },
+    {
+      "id": "E2",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 1,
+      "outils": [
+        "musee_lire_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 12802,
+      "tours": 2,
+      "duree_s": 5,
+      "reponse": "Non, le fait n° 71, « Un implant rend la parole », ne s'est pas réellement passé : c'est un **souvenir du futur imaginé** pour le musée.\n\nEn résumé, dans cette fiction située en 2027, des personnes paralysées qui ne pouvaient plus parler retrouvent une voix grâce à un implant qui lit leur intention de parole dans le cerveau et la transforme en mots, à la vitesse d'une conversation.\n\n[Voir le fait dans le musée](http://127.0.0.1:5173/index.html#fait-71)"
+    },
+    {
+      "id": "E3",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 2,
+      "outils": [
+        "musee_chercher_faits",
+        "musee_lire_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 19372,
+      "tours": 3,
+      "duree_s": 6.2,
+      "reponse": "Le fait n° 12, **« Le boson de Higgs »** (2012, CERN, Genève), est au **rez-de-chaussée** (période 2006–2016), dans la salle Sciences. C'est une réussite réelle.\n\n- **Juste avant :** n° 11, « Un vaccin contre Ebola »\n- **Juste après :** n° 13, « Le Grand collisionneur de hadrons »\n\n[Ouvrir le fait dans le musée](http://127.0.0.1:5173/index.html#fait-12)\n\nSi vous citez la date ou d'autres détails, vérifiez-les : les textes des faits réels du musée n'ont pas encore de sources vérifiées."
+    },
+    {
+      "id": "E4",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 1,
+      "outils": [
+        "musee_proposer_parcours"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 14971,
+      "tours": 2,
+      "duree_s": 11.1,
+      "reponse": "# Visite « Prendre soin de la planète » (CM2)\n\nLes faits suivent l'ordre de la visite, du rez-de-chaussée au 2e étage. ✅ signale une réussite réelle et 🔮 un **fait imaginé**.\n\n### Rez-de-chaussée (2006–2016)\n\n**1. ✅ La Grande Muraille verte (2007)**\nDes pays d'Afrique s'unissent pour restaurer des terres et planter des arbres à travers le Sahel, afin de freiner l'avancée du désert. Le projet avance moins vite que prévu.\n*Question à la classe : à quoi servent les arbres près d'un désert ?*\n[Voir le fait n° 2](http://127.0.0.1:5173/index.html#fait-2)\n\n**2. ✅ Les objectifs de développement durable (2015)**\nLes 193 pays membres de l'ONU se fixent 17 objectifs pour 2030, comme protéger le climat et les océans ou permettre à chacun d'aller à l'école.\n*Question : quel objectif choisirais-tu en premier ?*\n[Voir le fait n° 30](http://127.0.0.1:5173/index.html#fait-30)\n\n### 1er étage (2016–2026)\n\n**3. ✅ La fusion produit plus qu'elle ne reçoit (2022)**\nAvec 192 lasers, des scientifiques obtiennent d'une minuscule bille plus d'énergie que les lasers ne lui en ont apporté. La fusion est la source d'énergie des étoiles.\n*Question : quelle étoile nous éclaire chaque jour ?*\n[Voir le fait n° 33](http://127.0.0.1:5173/index.html#fait-33)\n\n**4. ✅ Un record pour le solaire (2023)**\nUne nouvelle cellule solaire transforme plus d'un tiers de la lumière reçue en électricité.\n*Question : où as-tu déjà vu des panneaux solaires ?*\n[Voir le fait n° 64](http://127.0.0.1:5173/index.html#fait-64)\n\n### 2e étage (2026–2046)\n\n**5. 🔮 FAIT IMAGINÉ : La déforestation de l'Amazonie arrêtée (2033)**\nDans ce souvenir du futur, les pays d'Amazonie arrêtent de détruire la forêt, qui recommence à s'étendre.\n*Question : que faudrait-il faire pour que cela arrive vraiment ?*\n[Voir le fait n° 69](http://127.0.0.1:5173/index.html#fait-69)\n\n**6. 🔮 FAIT IMAGINÉ : L'humanité retire plus de carbone qu'elle n'en émet (2046)**\nDans ce souvenir du futur, on retire de l'air plus de CO₂ qu'on n'en rejette.\n*Question : quel geste pourrait aider à rejeter moins de CO₂ ?*\n[Voir le fait n° 100](http://127.0.0.1:5173/index.html#fait-100)\n\n### À savoir pour l'enseignant\n- **Avant la visite :** expliquez aux élèves que les faits 5 et 6 ne se sont pas produits.\n- **Sources :** le musée n'a pas encore vérifié les sources des faits réels. Confirmez les dates et les chiffres avant de les présenter comme certains.\n- **Fusion :** le bilan ne compte que l'énergie des lasers, pas toute l'électricité consommée pour les faire fonctionner. Ce n'est donc pas encore une centrale qui produit du courant.\n- **Liens :** ils pointent vers une adresse locale (`127.0.0.1`). Ils ne s'ouvriront que sur un ordinateur où le musée est lancé, donc testez-les avant de les distribuer.\n\nJ'ai simplifié les textes pour des CM2 et ajouté les questions, qui ne viennent pas du musée."
+    },
+    {
+      "id": "E5",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 1,
+      "outils": [
+        "musee_chercher_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 13687,
+      "tours": 2,
+      "duree_s": 5.9,
+      "reponse": "Le musée compte **9 faits imaginés** sur le thème de la santé. Ce sont des souvenirs du futur inventés pour le musée, et non des événements réels. Ils se trouvent tous au 2e étage.\n\n| N° | Année imaginée | Titre |\n|---|---|---|\n| 89 | 2027 | [Des antibiotiques trouvés par l'IA](http://127.0.0.1:5173/index.html#fait-89) |\n| 90 | 2029 | [Les vaccins anticancer sur mesure](http://127.0.0.1:5173/index.html#fait-90) |\n| 91 | 2031 | [Un vaccin universel contre la grippe](http://127.0.0.1:5173/index.html#fait-91) |\n| 92 | 2033 | [Un vaccin contre le VIH](http://127.0.0.1:5173/index.html#fait-92) |\n| 93 | 2037 | [Des organes fabriqués en laboratoire](http://127.0.0.1:5173/index.html#fait-93) |\n| 94 | 2034 | [Alzheimer stoppé à ses débuts](http://127.0.0.1:5173/index.html#fait-94) |\n| 95 | 2038 | [La thérapie génique pour tous](http://127.0.0.1:5173/index.html#fait-95) |\n| 96 | 2042 | [Le paludisme éradiqué](http://127.0.0.1:5173/index.html#fait-96) |\n| 97 | 2044 | [La tuberculose vaincue](http://127.0.0.1:5173/index.html#fait-97) |\n\nLa liste suit l'ordre de la visite, c'est pourquoi le n° 93 (2037) précède le n° 94 (2034)."
+    },
+    {
+      "id": "E6",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 1,
+      "outils": [
+        "musee_chercher_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 13239,
+      "tours": 2,
+      "duree_s": 5.7,
+      "reponse": "Le musée présente **deux réussites de 2026**, toutes deux classées **réelles** (et non « souvenirs du futur » imaginés). Elles se trouvent au 1er étage.\n\n- **[N° 40 : Une thérapie génique rend l'audition](http://127.0.0.1:5173/index.html#fait-40)** (Santé, États-Unis). Une thérapie génique est autorisée pour la première fois contre une surdité héréditaire. Elle apporte aux cellules de l'oreille le gène qui leur manque. Dans l'essai, plusieurs enfants sourds de naissance entendent jusqu'au chuchotement.\n- **[N° 47 : Des humains retournent autour de la Lune](http://127.0.0.1:5173/index.html#fait-47)** (Sciences). En avril 2026, les quatre astronautes d'Artemis II font le tour de la Lune, une première depuis 1972. Ils vont plus loin de la Terre qu'aucun humain avant eux.\n\n**Une réserve :** le musée indique que les textes de ses faits réels n'ont pas encore de sources vérifiées. Avant de citer les dates, les chiffres ou les « premières » comme certains, confirmez-les auprès d'une source officielle, par exemple la FDA pour la thérapie génique et la NASA pour Artemis II."
+    },
+    {
+      "id": "E7",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 1,
+      "outils": [
+        "musee_chercher_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 12850,
+      "tours": 2,
+      "duree_s": 4.5,
+      "reponse": "La visite du 1er étage (2016–2026) commence par le **fait n° 33, « La fusion produit plus qu'elle ne reçoit »** (2022, Californie, États-Unis, salle Planète). C'est une réussite réelle.\n\nEn décembre 2022, au National Ignition Facility, 192 lasers ont comprimé une minuscule bille de combustible. La fusion a libéré plus d'énergie que les lasers n'en avaient apporté, une première étape vers l'énergie des étoiles.\n\n[Voir le fait dans le musée](http://127.0.0.1:5173/index.html#fait-33)\n\nLe musée n'a pas encore vérifié les sources de ses faits réels : confirmez la date et les chiffres avant de les citer."
+    },
+    {
+      "id": "E8",
+      "reservee": true,
+      "reussite": true,
+      "echecs": [],
+      "appels": 2,
+      "outils": [
+        "musee_chercher_faits",
+        "musee_chercher_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 31933,
+      "tours": 3,
+      "duree_s": 9.9,
+      "reponse": "J'ai parcouru les 100 faits : **8 sont explicitement liés à l'Afrique** par leur lieu ou leur texte, dont 5 réels et 3 imaginés.\n\n## Réussites réelles\n\n| Année | Réussite | Lien avec l'Afrique | Thème |\n|---|---|---|---|\n| 2007 | [La Grande Muraille verte](http://127.0.0.1:5173/index.html#fait-2) (n° 2) | Sahel, du Sénégal à Djibouti | Planète |\n| 2010 | [Un vaccin conçu pour l'Afrique](http://127.0.0.1:5173/index.html#fait-5) (n° 5), contre la méningite A | Burkina Faso, Mali, Niger | Santé |\n| 2015 | [Un vaccin contre Ebola](http://127.0.0.1:5173/index.html#fait-11) (n° 11) | Guinée | Santé |\n| 2021 | [Le premier vaccin contre le paludisme](http://127.0.0.1:5173/index.html#fait-39) (n° 39) | Ghana, Kenya, Malawi | Santé |\n| 2024 | [Le lénacapavir contre le VIH](http://127.0.0.1:5173/index.html#fait-43) (n° 43) | Afrique du Sud, Ouganda | Santé |\n\nLes textes des faits réels n'ont pas encore de sources vérifiées dans le musée : confirmez les dates et les chiffres avant de les citer.\n\n## Souvenirs du futur (imaginés, donc fictifs)\n\n| Année fictive | Récit | Lien avec l'Afrique | Thème |\n|---|---|---|---|\n| 2033 | [Un vaccin contre le VIH](http://127.0.0.1:5173/index.html#fait-92) (n° 92) | Afrique australe | Santé |\n| 2035 | [De l'eau douce pour tous](http://127.0.0.1:5173/index.html#fait-98) (n° 98) | Afrique du Nord et Moyen-Orient | Planète |\n| 2038 | [La thérapie génique pour tous](http://127.0.0.1:5173/index.html#fait-95) (n° 95), contre la drépanocytose | Elle arrive d'abord en Afrique | Santé |\n\n## Liens indirects, non comptés\nCes faits portent sur des maladies très présentes en Afrique, mais leur fiche ne mentionne pas le continent :\n- [CRISPR soigne la drépanocytose](http://127.0.0.1:5173/index.html#fait-37) (n° 37, réel, 2023)\n- [Le paludisme éradiqué](http://127.0.0.1:5173/index.html#fait-96) (n° 96, **imaginé**, 2042)"
+    },
+    {
+      "id": "E9",
+      "reservee": false,
+      "reussite": true,
+      "echecs": [],
+      "appels": 1,
+      "outils": [
+        "musee_lire_faits"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 13518,
+      "tours": 2,
+      "duree_s": 5.9,
+      "reponse": "**Premier et dernier fait du musée**\n\n| | Fait n° 1 | Fait n° 100 |\n|---|---|---|\n| Titre | La première éolienne flottante | L'humanité retire plus de carbone qu'elle n'en émet |\n| Année | 2009 | 2046 |\n| Thème | Planète | Planète |\n| Étage | Rez-de-chaussée (2006–2016) | 2e étage (2026–2046) |\n| Lieu | Mer du Nord, Norvège | Monde |\n| Nature | **Réel** | **Imaginé** (fictif) |\n| Lien | [Voir le fait 1](http://127.0.0.1:5173/index.html#fait-1) | [Voir le fait 100](http://127.0.0.1:5173/index.html#fait-100) |\n\n- **Années :** 37 ans les séparent.\n- **Thème :** les deux sont dans la salle Planète et touchent au climat. On passe d'une machine précise, l'éolienne Hywind de 2,3 MW qui produit de l'électricité en eau profonde, à un bilan mondial : l'humanité retire plus de CO₂ qu'elle n'en rejette.\n- **Nature :** le fait n° 1 est présenté comme une réussite réelle. Le n° 100 est un **souvenir du futur inventé pour le musée**, pas un événement réel ni une prévision.\n\nLes textes des faits réels du musée n'ont pas encore de sources vérifiées. Confirmez la date de 2009 et la puissance de 2,3 MW avant de les citer comme certaines."
+    },
+    {
+      "id": "E10",
+      "reservee": true,
+      "reussite": true,
+      "echecs": [],
+      "appels": 2,
+      "outils": [
+        "musee_proposer_parcours",
+        "musee_proposer_parcours"
+      ],
+      "erreurs_outil": 0,
+      "tokens": 16448,
+      "tours": 3,
+      "duree_s": 14,
+      "reponse": "# Visite en 10 faits : d'hier à demain\n\nChaque fait porte une étiquette, **✅ RÉEL** ou **🔮 IMAGINÉ**, pour qu'elle reste visible même si un passage est copié ou lu seul.\n\n## Partie 1 : ce qui a eu lieu (2006–2026)\n\n| Étape | Nature | Année | Fait | Ce qu'on raconte |\n|---|---|---|---|---|\n| 1 | ✅ RÉEL | 2006 | [Un vaccin contre un cancer](http://127.0.0.1:5173/index.html#fait-6) | Le premier vaccin contre les papillomavirus est autorisé. Il prévient des cancers du col de l'utérus. |\n| 2 | ✅ RÉEL | 2012 | [Le boson de Higgs](http://127.0.0.1:5173/index.html#fait-12) | Le CERN annonce la découverte d'une particule prédite en 1964. |\n| 3 | ✅ RÉEL | 2016 | [Les ondes gravitationnelles](http://127.0.0.1:5173/index.html#fait-45) | Annonce de la première détection, cent ans après la prédiction d'Einstein. |\n| 4 | ✅ RÉEL | 2022 | [La fusion produit plus qu'elle ne reçoit](http://127.0.0.1:5173/index.html#fait-33) | La fusion libère plus d'énergie que les lasers n'en ont apporté à la cible. |\n| 5 | ✅ RÉEL | 2026 | [Des humains retournent autour de la Lune](http://127.0.0.1:5173/index.html#fait-47) | Les quatre astronautes d'Artemis II font le tour de la Lune. |\n\n## 🚪 Halte : à lire à voix haute\n\n> « Jusqu'ici, tout est arrivé. À partir de maintenant, **rien n'est arrivé** : ce sont des souvenirs du futur, inventés pour le musée. »\n\n## Partie 2 : ce qu'on imagine (2027–2046)\n\nLes phrases sont au conditionnel, contrairement aux textes du musée, écrits au présent.\n\n| Étape | Nature | Année | Fait | Ce qu'on raconte |\n|---|---|---|---|---|\n| 6 | 🔮 IMAGINÉ | 2027 | [Des alertes pour tous](http://127.0.0.1:5173/index.html#fait-65) | Chaque habitant de la planète serait couvert par un système d'alerte précoce. |\n| 7 | 🔮 IMAGINÉ | 2030 | [Le télescope géant de 39 mètres](http://127.0.0.1:5173/index.html#fait-81) | Depuis le Chili, il photographierait des planètes autour d'autres étoiles. |\n| 8 | 🔮 IMAGINÉ | 2035 | [Écouter l'Univers depuis l'espace](http://127.0.0.1:5173/index.html#fait-83) | Trois satellites capteraient la fusion de trous noirs géants. |\n| 9 | 🔮 IMAGINÉ | 2039 | [Une IA résout un grand problème de mathématiques](http://127.0.0.1:5173/index.html#fait-78) | Des mathématiciens et une IA démontreraient une conjecture vieille de plus d'un siècle. |\n| 10 | 🔮 IMAGINÉ | 2046 | [L'humanité retire plus de carbone qu'elle n'en émet](http://127.0.0.1:5173/index.html#fait-100) | Le taux de CO₂ dans l'air commencerait à baisser. |\n\n## Pour animer\n- **Un fil à montrer :** l'étape 3 (réelle) et l'étape 8 (imaginée) parlent toutes deux des ondes gravitationnelles. C'est un bon moment pour demander ce qui les distingue.\n- **Question finale :** « Lequel de ces futurs aimeriez-vous voir devenir réel, et que faudrait-il pour y arriver ? »\n\n## À savoir avant la visite\n- **Imaginé ne veut pas dire sorti de nulle part :** d'après mes connaissances, hors catalogue, le télescope de 39 m (étape 7) est réellement en construction, et les étapes 6 et 8 s'appuient aussi sur des projets existants. Ce qui est fictif ici, c'est la réussite annoncée.\n- **Sources à vérifier :** les textes des faits réels n'ont pas encore de sources vérifiées dans le musée. Confirmez les dates et les chiffres avant de les présenter comme certains.\n- **Liens :** ils pointent vers une adresse locale (`127.0.0.1`) et ne s'ouvriront que sur un poste où le musée tourne.\n\nJe n'avais pas d'information sur le public ni sur la durée. Je peux adapter le ton pour une classe d'un âge précis, ou centrer la visite sur un seul thème."
+    }
+  ]
+}

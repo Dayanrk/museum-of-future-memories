@@ -1,0 +1,91 @@
+{
+ "a_propos": "Catalogue de test",
+ "faits": [
+  {
+   "fait": 1,
+   "etage": "Rez-de-chaussée",
+   "periode": "2006–2016",
+   "theme": "Planète",
+   "lieu": "Mer du Nord, Norvège",
+   "annee": 2009,
+   "titre": "La première éolienne flottante",
+   "resume": "Hywind flotte au large de la Norvège.",
+   "statut": "validé",
+   "image": "assets/trophees/objets/fait-001.webp",
+   "image_alt": "Maquette d'éolienne."
+  },
+  {
+   "fait": 2,
+   "etage": "Rez-de-chaussée",
+   "periode": "2006–2016",
+   "theme": "Planète",
+   "lieu": "Sahel",
+   "annee": 2007,
+   "titre": "La Grande Muraille verte",
+   "resume": "Onze pays reverdissent le Sahel.",
+   "statut": "validé"
+  },
+  {
+   "fait": 3,
+   "etage": "Rez-de-chaussée",
+   "periode": "2006–2016",
+   "theme": "Santé",
+   "lieu": "Monde",
+   "annee": 2013,
+   "titre": "L’hépatite C devient guérissable",
+   "resume": "Un médicament guérit l’hépatite C.",
+   "statut": "validé"
+  },
+  {
+   "fait": 4,
+   "etage": "Rez-de-chaussée",
+   "periode": "2006–2016",
+   "theme": "Sciences",
+   "lieu": "CERN, Genève",
+   "annee": 2012,
+   "titre": "Le boson de Higgs",
+   "resume": "Le CERN trouve le boson de Higgs.",
+   "statut": "validé",
+   "image": "../../secret.png"
+  },
+  {
+   "fait": 40,
+   "etage": "1er étage",
+   "periode": "2016–2026",
+   "theme": "Santé",
+   "lieu": "États-Unis",
+   "annee": 2026,
+   "titre": "Une thérapie génique rend l'audition",
+   "resume": "Des enfants sourds entendent.",
+   "statut": "validé"
+  },
+  {
+   "fait": 65,
+   "etage": "2e étage",
+   "periode": "2026–2046",
+   "theme": "Planète",
+   "lieu": "Monde",
+   "annee": 2027,
+   "titre": "Des alertes pour tous",
+   "resume": "Chaque personne reçoit les alertes.\u0007",
+   "imagine": true,
+   "statut": "validé"
+  },
+  {
+   "fait": 100,
+   "etage": "2e étage",
+   "periode": "2026–2046",
+   "theme": "Planète",
+   "lieu": "Monde",
+   "annee": 2046,
+   "titre": "L'humanité retire plus de carbone qu'elle n'en émet",
+   "resume": "Le bilan carbone devient négatif.",
+   "imagine": true,
+   "statut": "validé"
+  },
+  {
+   "fait": 7,
+   "titre": "Entrée invalide sans champs"
+  }
+ ]
+}

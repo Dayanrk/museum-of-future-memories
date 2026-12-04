@@ -1,0 +1,509 @@
+[
+  {
+    "name": "musee_chercher_faits",
+    "title": "Chercher des faits du musée",
+    "description": "Cherche parmi les 100 faits du Musée des Souvenirs du Futur (réussites de 2006 à 2046) avec des filtres combinables : mot-clé, thème, étage, années, nature réelle ou imaginée. À utiliser pour répondre à « quelles réussites… ? » ou pour trouver le numéro d’un fait. Pour le texte complet de faits dont tu connais le numéro, utilise musee_lire_faits ; pour une sélection prête pour une visite, musee_proposer_parcours. Renvoie les faits dans l’ordre de la visite, 20 par page par défaut (50 au plus), avec next_cursor s’il en reste. Le mot-clé est cherché dans le titre, le texte et le lieu, sans tenir compte des accents ni des majuscules ; il ne trouve que les mots présents (« Afrique » ne trouve pas « Guinée »). Format concis : numéro, titre, année, thème, étage, nature et lien ; format détaillé : ajoute le lieu et le résumé.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "mot_cle": {
+          "description": "Mot ou expression cherché dans le titre, le texte et le lieu ; tous ses mots doivent y figurer.",
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "Planète",
+            "Santé",
+            "Sciences",
+            "Technologies & IA"
+          ],
+          "description": "Salle thématique."
+        },
+        "etage": {
+          "type": "string",
+          "enum": [
+            "Rez-de-chaussée",
+            "1er étage",
+            "2e étage"
+          ],
+          "description": "Étage, donc période : Rez-de-chaussée (2006–2016), 1er étage (2016–2026), 2e étage (2026–2046)."
+        },
+        "annee_min": {
+          "description": "Première année incluse.",
+          "type": "integer",
+          "minimum": 2006,
+          "maximum": 2046
+        },
+        "annee_max": {
+          "description": "Dernière année incluse.",
+          "type": "integer",
+          "minimum": 2006,
+          "maximum": 2046
+        },
+        "nature": {
+          "default": "tous",
+          "description": "Réussites réelles, souvenirs du futur imaginés, ou les deux (par défaut).",
+          "type": "string",
+          "enum": [
+            "tous",
+            "réel",
+            "imaginé"
+          ]
+        },
+        "limite": {
+          "default": 20,
+          "description": "Nombre de faits par page (20 par défaut, 50 au plus).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "curseur": {
+          "description": "Valeur next_cursor de la page précédente, à renvoyer avec exactement les mêmes filtres.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "format": {
+          "default": "concis",
+          "description": "concis : numéro, titre, année, thème, étage, nature, lien. détaillé : ajoute le lieu et le résumé.",
+          "type": "string",
+          "enum": [
+            "concis",
+            "détaillé"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "faits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "numero": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "titre": {
+                "type": "string"
+              },
+              "annee": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "theme": {
+                "type": "string"
+              },
+              "etage": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string",
+                "enum": [
+                  "réel",
+                  "imaginé"
+                ]
+              },
+              "lien": {
+                "type": "string"
+              },
+              "lieu": {
+                "type": "string"
+              },
+              "resume": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "numero",
+              "titre",
+              "annee",
+              "theme",
+              "etage",
+              "nature",
+              "lien"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conseil": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "total",
+        "faits",
+        "has_more",
+        "next_cursor",
+        "conseil"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "musee_lire_faits",
+    "title": "Lire des faits du musée",
+    "description": "Renvoie le contenu complet d’un à dix faits du musée dont tu connais le numéro (1 à 100) : titre, année, lieu, thème, étage, période, texte, nature réelle ou imaginée, lien direct dans le musée, image s’il y en a une, et faits voisins dans l’ordre de la visite. À utiliser après musee_chercher_faits, ou quand l’utilisateur cite un numéro. Un fait de nature « imaginé » est un souvenir du futur inventé pour le musée, pas un événement réel. Les textes des faits réels n’ont pas encore de sources vérifiées : les dates et les chiffres sont à confirmer avant d’être cités comme certains.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "numeros": {
+          "minItems": 1,
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "description": "Numéros des faits à lire, de 1 à 100 ; dix au plus par appel."
+        }
+      },
+      "required": [
+        "numeros"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "faits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "numero": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "titre": {
+                "type": "string"
+              },
+              "annee": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "lieu": {
+                "type": "string"
+              },
+              "theme": {
+                "type": "string"
+              },
+              "etage": {
+                "type": "string"
+              },
+              "periode": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string",
+                "enum": [
+                  "réel",
+                  "imaginé"
+                ]
+              },
+              "mention": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "resume": {
+                "type": "string"
+              },
+              "lien": {
+                "type": "string"
+              },
+              "image": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "description"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "precedent": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "numero": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "titre": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numero",
+                      "titre"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "suivant": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "numero": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "titre": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numero",
+                      "titre"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "numero",
+              "titre",
+              "annee",
+              "lieu",
+              "theme",
+              "etage",
+              "periode",
+              "nature",
+              "mention",
+              "resume",
+              "lien",
+              "image",
+              "precedent",
+              "suivant"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "introuvables": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "faits",
+        "introuvables"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "musee_proposer_parcours",
+    "title": "Proposer un parcours de visite",
+    "description": "Choisit une sélection de 3 à 20 faits du musée pour une visite, répartie sur les années et rangée dans l’ordre de la visite, avec pour chacun son texte et son lien. Filtres facultatifs : thème, étage, nature réelle ou imaginée. À utiliser pour préparer une visite de classe, une visite courte ou une visite thématique. Le choix est déterministe : les mêmes filtres donnent toujours le même parcours. Pour obtenir tous les faits qui répondent à des critères, utilise plutôt musee_chercher_faits. Les faits imaginés portent une mention qui les signale comme souvenirs du futur.",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "nombre_faits": {
+          "default": 8,
+          "description": "Taille du parcours, de 3 à 20 faits (8 par défaut).",
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 20
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "Planète",
+            "Santé",
+            "Sciences",
+            "Technologies & IA"
+          ],
+          "description": "Salle thématique."
+        },
+        "etage": {
+          "type": "string",
+          "enum": [
+            "Rez-de-chaussée",
+            "1er étage",
+            "2e étage"
+          ],
+          "description": "Étage, donc période : Rez-de-chaussée (2006–2016), 1er étage (2016–2026), 2e étage (2026–2046)."
+        },
+        "nature": {
+          "default": "tous",
+          "description": "Réussites réelles, souvenirs du futur imaginés, ou les deux (par défaut).",
+          "type": "string",
+          "enum": [
+            "tous",
+            "réel",
+            "imaginé"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "etapes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ordre": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "numero": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "titre": {
+                "type": "string"
+              },
+              "annee": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "theme": {
+                "type": "string"
+              },
+              "etage": {
+                "type": "string"
+              },
+              "nature": {
+                "type": "string",
+                "enum": [
+                  "réel",
+                  "imaginé"
+                ]
+              },
+              "mention": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "resume": {
+                "type": "string"
+              },
+              "lien": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ordre",
+              "numero",
+              "titre",
+              "annee",
+              "theme",
+              "etage",
+              "nature",
+              "mention",
+              "resume",
+              "lien"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total_candidats": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "remarque": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "etapes",
+        "total_candidats",
+        "remarque"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
